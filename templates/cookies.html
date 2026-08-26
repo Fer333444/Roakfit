@@ -1,0 +1,215 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}{{ _('Cookie Policy') }} | ROAKFIT{% endblock %}
+
+{% block extra_css %}
+<style>
+    .legal-page {
+        background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+        min-height: 0;
+        padding: 40px 5vw 80px;
+        color: #cccccc;
+        font-family: 'Montserrat', sans-serif;
+        opacity: 1 !important;
+        transform: none !important;
+        visibility: visible !important;
+    }
+
+    .legal-container {
+        max-width: 860px;
+        margin: 0 auto;
+    }
+
+    .legal-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #cc0000;
+        margin-bottom: 16px;
+    }
+
+    .legal-page h1 {
+        font-family: 'Questrial', sans-serif;
+        font-size: 42px;
+        font-weight: 400;
+        color: #ffffff;
+        letter-spacing: 1px;
+        margin: 0 0 12px;
+    }
+
+    .legal-updated {
+        font-size: 12px;
+        color: #777;
+        margin-bottom: 40px;
+        letter-spacing: 0.5px;
+    }
+
+    .legal-entity-box {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-left: 3px solid #cc0000;
+        padding: 22px 26px;
+        margin-bottom: 50px;
+        border-radius: 4px;
+        font-size: 14px;
+        line-height: 1.7;
+        color: #ffffff;
+        opacity: 0.95;
+    }
+
+    .legal-entity-box strong {
+        font-weight: 700;
+    }
+
+    .legal-page h2 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #ffffff;
+        margin: 42px 0 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .legal-page p {
+        font-size: 14px;
+        line-height: 1.85;
+        color: #aaaaaa;
+        margin: 0 0 16px;
+    }
+
+    .legal-page ul {
+        margin: 0 0 20px;
+        padding-left: 22px;
+    }
+
+    .legal-page li {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #aaaaaa;
+        margin-bottom: 8px;
+    }
+
+    .legal-page a {
+        color: #ffffff;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .legal-page a:hover {
+        color: #cc0000;
+    }
+
+    @media (max-width: 768px) {
+        .legal-page { padding: 28px 5vw 60px; }
+        .legal-page h1 { font-size: 28px; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="legal-page">
+    <div class="legal-container">
+        <div class="legal-label">{{ _('Legal') }}</div>
+        <h1>{{ _('Cookie Policy') }}</h1>
+        <p class="legal-updated">{{ _('Last updated:') }} August 2026</p>
+
+        <div class="legal-entity-box">
+            <strong>ROAKFIT</strong> é uma marca operada por <strong>VONTADE FAVORITA - LDA</strong> | NIPC: 519346327 | Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal.<br>
+            Contacto: <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a>
+        </div>
+
+        <h2>{{ _('Informação Legal e Titularidade do Site') }}</h2>
+        <ul>
+            <li><strong>{{ _('Denominação Social:') }}</strong> VONTADE FAVORITA - LDA</li>
+            <li><strong>{{ _('NIPC / NIF:') }}</strong> 519346327</li>
+            <li><strong>{{ _('Sede:') }}</strong> Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal</li>
+            <li><strong>{{ _('E-mail de contacto legal:') }}</strong> <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a></li>
+            <li><strong>{{ _('Marca:') }}</strong> ROAKFIT</li>
+        </ul>
+
+        <h2>1. {{ _('What are cookies?') }}</h2>
+        <p>{{ _('Cookies are small text files stored on your device (computer, tablet or smartphone) when you visit a website. They allow the site to recognise your browser, remember preferences and improve your experience. Similar technologies (such as local storage or session storage) may also be used for the same purposes and are covered by this Policy.') }}</p>
+
+        <h2>2. {{ _('Who is responsible?') }}</h2>
+        <p>{{ _('The controller of cookie-related processing on this website is:') }}</p>
+        <ul>
+            <li><strong>VONTADE FAVORITA - LDA</strong></li>
+            <li>NIPC: 519346327</li>
+            <li>Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal</li>
+            <li>{{ _('Brand:') }} <strong>ROAKFIT</strong></li>
+            <li>{{ _('Email:') }} <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a></li>
+        </ul>
+
+        <h2>3. {{ _('How we use cookies') }}</h2>
+        <p>{{ _('We use cookies and similar technologies to operate the website securely, remember your selections (such as region, language or shopping cart items), understand how visitors use the site and improve our products and services. Essential cookies are required for the site to function. Non-essential cookies (such as analytics) are used only where permitted by applicable law and, where required, with your consent.') }}</p>
+
+        <h2>4. {{ _('Types of cookies we use') }}</h2>
+
+        <p><strong>{{ _('Essential / strictly necessary cookies') }}</strong></p>
+        <ul>
+            <li>{{ _('Required for core site functions: security, session management, language and region preferences, and shopping cart / quotation selection.') }}</li>
+            <li>{{ _('These cookies cannot be disabled through our site tools without affecting basic functionality (for example, remembering items added to your selection or keeping your session active).') }}</li>
+        </ul>
+
+        <p><strong>{{ _('Functional cookies') }}</strong></p>
+        <ul>
+            <li>{{ _('Help remember choices you make (such as preferred language or display settings) to provide a more personalised experience.') }}</li>
+        </ul>
+
+        <p><strong>{{ _('Analytics cookies') }}</strong></p>
+        <ul>
+            <li>{{ _('Help us understand how visitors navigate the website (pages viewed, traffic sources, approximate location). This information is typically aggregated and used to improve performance and content.') }}</li>
+            <li>{{ _('Where required by law (e.g. ePrivacy / GDPR), analytics cookies are only set after you give consent.') }}</li>
+        </ul>
+
+        <p><strong>{{ _('Marketing cookies') }}</strong></p>
+        <ul>
+            <li>{{ _('If used in the future, these would help measure campaigns or show relevant content. They would only be activated with your prior consent where required.') }}</li>
+        </ul>
+
+        <h2>5. {{ _('First-party and third-party cookies') }}</h2>
+        <p>{{ _('Some cookies are set directly by ROAKFIT (first-party). Others may be set by trusted service providers that help us host the site, process payments, deliver content or analyse traffic (third-party). Third-party providers process data under their own policies and under contracts that protect your rights where applicable.') }}</p>
+
+        <h2>6. {{ _('Legal basis') }}</h2>
+        <ul>
+            <li>{{ _('Essential cookies: legitimate interest and/or necessity to provide the service you request (Art. 6(1)(b)/(f) GDPR).') }}</li>
+            <li>{{ _('Non-essential cookies (analytics, marketing): consent (Art. 6(1)(a) GDPR), which you may withdraw at any time.') }}</li>
+        </ul>
+
+        <h2>7. {{ _('How to manage or disable cookies') }}</h2>
+        <p>{{ _('You can control cookies in several ways:') }}</p>
+        <ul>
+            <li>{{ _('Browser settings: most browsers allow you to block or delete cookies. Check the help section of Chrome, Firefox, Safari, Edge or your mobile browser.') }}</li>
+            <li>{{ _('Consent tools: where we display a cookie banner or preference centre, you can accept, reject or customise non-essential cookies.') }}</li>
+            <li>{{ _('Device settings: you may also limit tracking or clear site data from your device settings.') }}</li>
+        </ul>
+        <p>{{ _('Please note that blocking essential cookies may prevent parts of the website from working correctly (including cart/selection features, language or region settings).') }}</p>
+
+        <h2>8. {{ _('Retention') }}</h2>
+        <p>{{ _('Session cookies are deleted when you close your browser. Persistent cookies remain for a defined period (or until you delete them), depending on their purpose. Analytics providers may retain aggregated data according to their retention schedules.') }}</p>
+
+        <h2>9. {{ _('Your rights') }}</h2>
+        <p>{{ _('Under GDPR you may request access, rectification, erasure, restriction, portability or objection regarding personal data processed via cookies, and withdraw consent at any time. To exercise these rights, contact:') }}</p>
+        <ul>
+            <li><a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a></li>
+            <li><strong>VONTADE FAVORITA - LDA</strong> | NIPC: 519346327 | Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal</li>
+        </ul>
+        <p>{{ _('You may also lodge a complaint with the Portuguese data protection authority (CNPD) or your local supervisory authority in the EU/EEA.') }}</p>
+
+        <h2>10. {{ _('Updates to this Policy') }}</h2>
+        <p>{{ _('We may update this Cookie Policy to reflect changes in technology, law or our services. The “Last updated” date at the top of this page indicates the latest revision. Continued use of the site after changes constitutes acknowledgement of the updated Policy where permitted by law.') }}</p>
+
+        <h2>11. {{ _('Contact') }}</h2>
+        <p>{{ _('For questions about cookies or this Policy:') }}</p>
+        <ul>
+            <li><strong>VONTADE FAVORITA - LDA</strong> | NIPC: 519346327 | Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal</li>
+            <li>{{ _('Email:') }} <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a></li>
+        </ul>
+        <p><strong>ROAKFIT</strong> é uma marca operada por <strong>VONTADE FAVORITA - LDA</strong> | NIPC: 519346327 | Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal. Contacto: <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a></p>
+    </div>
+</section>
+{% endblock %}

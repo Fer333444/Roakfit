@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% from '_media.html' import render_media with context %}
+
+{% block footer %}
+{% set show_vat = true %}{% include 'partials/_footer.html' %}
+{% endblock %}
+
+{% block content %}
+<div class="projects-container">
+    <div class="project-row fade-section">
+        <div class="project-text">
+            <h3>{{ _('Saint Albans, England') }}</h3>
+            <a href="{{ url_for('project_detail', project_id='saint-albans') }}" class="view-btn">{{ _('View more') }}</a>
+        </div>
+        <div class="project-img">{{ render_media('proj1', 'Saint Albans Project') }}</div>
+    </div>
+    <div class="project-row fade-section">
+        <div class="project-img">{{ render_media('proj2', 'Geneva Project') }}</div>
+        <div class="project-text">
+            <h3>{{ _('Geneva, Switzerland') }}</h3>
+            <a href="{{ url_for('project_detail', project_id='geneva') }}" class="view-btn">{{ _('View more') }}</a>
+        </div>
+    </div>
+    <div class="project-row fade-section">
+        <div class="project-text">
+            <h3>{{ _('Putney, London, England') }}</h3>
+            <a href="{{ url_for('project_detail', project_id='putney') }}" class="view-btn">{{ _('View more') }}</a>
+        </div>
+        <div class="project-img">{{ render_media('proj3', 'Putney Project') }}</div>
+    </div>
+    <div class="project-row fade-section">
+        <div class="project-img">{{ render_media('proj4', 'Marylebone Project') }}</div>
+        <div class="project-text">
+            <h3>{{ _('Marylebone, London, England') }}</h3>
+            <a href="{{ url_for('project_detail', project_id='marylebone') }}" class="view-btn">{{ _('View more') }}</a>
+        </div>
+    </div>
+    <div class="double-grid fade-section">
+        <div class="img-card">
+            {{ render_media('proj5_france', 'France') }}
+            <div class="img-label">Cavalaire-Sur-Mer, France</div>
+        </div>
+        <div class="img-card">
+            {{ render_media('proj6_wyoming', 'Wyoming') }}
+            <div class="img-label">Teton Village, Wyoming<br>USA</div>
+        </div>
+    </div>
+    <div class="double-grid fade-section">
+        <div class="img-card">
+            {{ render_media('proj7_salvador', 'El Salvador') }}
+            <div class="img-label">San Salvador, El Salvador</div>
+        </div>
+        <div class="img-card">
+            {{ render_media('proj8_canary', 'Canary Wharf') }}
+            <div class="img-label">Canary Wharf, London</div>
+        </div>
+    </div>
+    <div class="bottom-actions">
+        <a href="{{ url_for('contact') }}" class="btn btn-black">{{ _('Contact us') }}</a>
+        <a href="{{ url_for('home') }}" class="btn btn-outline">{{ _('← Home') }}</a>
+    </div>
+</div>
+{% endblock %}

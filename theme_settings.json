@@ -1,0 +1,22 @@
+{
+  "desktop": {
+    "r-scale": "1.7",
+    "r-x": "100",
+    "r-y": "0",
+    "text-scale": "2.9",
+    "text-x": "100",
+    "text-y": "7",
+    "menu-scale": "1.3",
+    "drawer-width": "350"
+  },
+  "mobile": {
+    "r-scale": "2.4",
+    "r-x": "-8",
+    "r-y": "0",
+    "text-scale": "3",
+    "text-x": "26",
+    "text-y": "4",
+    "menu-scale": "1",
+    "drawer-width": "75"
+  }
+}

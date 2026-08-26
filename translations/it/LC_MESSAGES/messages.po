@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Floufitness 1.0\n"
+"Language: it\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid " - 2600 mm wide / 2600 mm length / 2200 mm height"
+msgstr " - 2600 mm di larghezza / 2600 mm di lunghezza / 2200 mm di altezza"
+
+msgid " - 2600 mm width / 2200 mm height / 550 mm depth"
+msgstr " - 2600 mm di larghezza / 2200 mm di altezza / 550 mm di profondità"
+
+msgid "4 Reviews"
+msgstr "4 Recensioni"
+
+msgid "Back"
+msgstr "Indietro"
+
+msgid "Before placing an order, we highly recommend scheduling a consultation with our team. A short call can go a long way in ensuring the final result aligns perfectly with your expectations."
+msgstr "Prima di effettuare un ordine, consigliamo vivamente di programmare una consulenza con il nostro team. Una breve chiamata può fare la differenza per garantire che il risultato finale sia perfettamente allineato alle vostre aspettative."
+
+msgid "Company registration number: 16000074"
+msgstr "Numero di registrazione dell'azienda: 16000074"
+
+msgid "Consulting"
+msgstr "Consulenza"
+
+msgid "Contact Us"
+msgstr "Contattaci"
+
+msgid "Contact us"
+msgstr "Contattaci"
+
+msgid "Design"
+msgstr "Design"
+
+msgid "Designed and crafted in England"
+msgstr "Progettato e realizzato in Inghilterra"
+
+msgid "Dimensions (folded)"
+msgstr "Dimensioni (chiuso)"
+
+msgid "Dimensions (unfolded)"
+msgstr "Dimensioni (aperto)"
+
+msgid "Engineered for"
+msgstr "Progettato per"
+
+msgid "Enquire now"
+msgstr "Richiedi ora"
+
+msgid "Equipment storage units..."
+msgstr "Unità di stoccaggio attrezzatura..."
+
+msgid "Every project is different, and so are your design preferences. That's why we offer a flexible design process that takes into account both colour selection and the specific requirements of your installation space."
+msgstr "Ogni progetto è diverso, così come le vostre preferenze di design. Per questo offriamo un processo di progettazione flessibile che tiene conto della selezione dei colori e dei requisiti specifici del vostro spazio di installazione."
+
+msgid "Floufitness Limited"
+msgstr "Floufitness Limited"
+
+msgid "Geneva, Switzerland"
+msgstr "Ginevra, Svizzera"
+
+msgid "Gym Closet"
+msgstr "Gym Closet"
+
+msgid "Gym Closet ∨"
+msgstr "Gym Closet ∨"
+
+msgid "High-quality natural wood"
+msgstr "Legno naturale di alta qualità"
+
+msgid "If you're an interior designer or an individual with personalisation requests for your project, please contact us."
+msgstr "Se siete interior designer o persone con richieste di personalizzazione per il vostro progetto, contattateci."
+
+msgid "Individualised projects"
+msgstr "Progetti personalizzati"
+
+msgid "Integrated weightlifting platform..."
+msgstr "Piattaforma per sollevamento pesi integrata..."
+
+msgid "Language"
+msgstr "Lingua"
+
+msgid "Marylebone, London, England"
+msgstr "Marylebone, Londra, Inghilterra"
+
+msgid "Our projects"
+msgstr "I nostri progetti"
+
+msgid "Premium finishes"
+msgstr "Finiture premium"
+
+msgid "Pricing"
+msgstr "Prezzi"
+
+msgid "Privacy Policy"
+msgstr "Informativa sulla privacy"
+
+msgid "Projects"
+msgstr "Progetti"
+
+msgid "Putney, London, England"
+msgstr "Putney, Londra, Inghilterra"
+
+msgid "Robust platform construction combined with an elegant, wood-crafted exterior, seamlessly integrating into any space, indoors or out."
+msgstr "Robusta costruzione della piattaforma combinata con un elegante esterno in legno artigianale, che si integra perfettamente in qualsiasi spazio, interno o esterno."
+
+msgid "Saint Albans, England"
+msgstr "Saint Albans, Inghilterra"
+
+msgid "Terms and Conditions"
+msgstr "Termini e condizioni"
+
+msgid "Transform your room into a professional fitness sanctuary"
+msgstr "Trasforma il tuo spazio in un santuario fitness professionale"
+
+msgid "Uncompromised Performance"
+msgstr "prestazioni senza compromessi"
+
+msgid "VAT number: 490 5183 82"
+msgstr "Partita IVA: 490 5183 82"
+
+msgid "View more"
+msgstr "Scopri di più"
+
+msgid "WHAT WE OFFER"
+msgstr "COSA OFFRIAMO"
+
+msgid "We offer personalised projects tailored to your specific needs, ideas, or vision. Once you share your idea with us, we'll discuss all the details including materials, timelines, and pricing."
+msgstr "Offriamo progetti personalizzati su misura per le vostre esigenze, idee o visione. Una volta condivisa la vostra idea, discuteremo tutti i dettagli, inclusi materiali, tempistiche e prezzi."
+
+msgid "We're happy to offer international shipping for our customers as well as professional installation services to ensure your product is set up correctly, safely, and to the highest standard."
+msgstr "Siamo lieti di offrire spedizione internazionale ai nostri clienti, oltre a servizi professionali di installazione per garantire che il prodotto sia configurato correttamente, in sicurezza e secondo i più alti standard."
+
+msgid "Where design meets wellness"
+msgstr "Dove il design incontra il benessere"
+
+msgid "Worldwide shipping"
+msgstr "Spedizione mondiale"
+
+msgid "info@floufitness.co.uk"
+msgstr "info@floufitness.co.uk"
+
+msgid "← Back to Projects"
+msgstr "← Torna ai Projetti"
+
+msgid "← Home"
+msgstr "← Home"
+
+msgid "Legal"
+msgstr "Legal"
+
+msgid "Termos e Condições"
+msgstr "Termini e Condizioni"
+
+msgid "Política de Privacidade"
+msgstr "Informativa sulla Privacy"
+
+msgid "Política de Cookies"
+msgstr "Informativa sui Cookie"
+
+msgid "Informação Legal e Titularidade do Site"
+msgstr "Informazioni legali e titolarità del sito"
+
+msgid "Denominação Social:"
+msgstr "Denominazione sociale:"
+
+msgid "NIPC / NIF:"
+msgstr "NIPC / NIF:"
+
+msgid "Sede:"
+msgstr "Sede legale:"
+
+msgid "E-mail de contacto legal:"
+msgstr "E-mail di contatto legale:"
+
+msgid "Marca:"
+msgstr "Marchio:"

@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="{{ current_locale.replace('_', '-') }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>{% block title %}{{ seo_title | default('ROAKFIT') }}{% endblock %}</title>
+    {% include 'partials/_seo.html' %}
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@400;500;600;800&family=Questrial&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages.css') }}">
+    <style>
+        :root {
+            --logo-r-scale: {{ theme_settings.get('desktop', {}).get('r-scale', '1.6') }};
+            --logo-r-x: {{ theme_settings.get('desktop', {}).get('r-x', '0') }}px;
+            --logo-r-y: {{ theme_settings.get('desktop', {}).get('r-y', '0') }}px;
+            --text-scale: {{ theme_settings.get('desktop', {}).get('text-scale', '1.6') }};
+            --text-x: {{ theme_settings.get('desktop', {}).get('text-x', '0') }}px;
+            --text-y: {{ theme_settings.get('desktop', {}).get('text-y', '0') }}px;
+            --menu-scale: {{ theme_settings.get('desktop', {}).get('menu-scale', '1.0') }};
+            --drawer-width: {{ theme_settings.get('desktop', {}).get('drawer-width', '450') }}px;
+
+            --logo-r-scale-mobile: {{ theme_settings.get('mobile', {}).get('r-scale', '1.6') }};
+            --logo-r-x-mobile: {{ theme_settings.get('mobile', {}).get('r-x', '0') }}px;
+            --logo-r-y-mobile: {{ theme_settings.get('mobile', {}).get('r-y', '0') }}px;
+            --text-scale-mobile: {{ theme_settings.get('mobile', {}).get('text-scale', '1.6') }};
+            --text-x-mobile: {{ theme_settings.get('mobile', {}).get('text-x', '0') }}px;
+            --text-y-mobile: {{ theme_settings.get('mobile', {}).get('text-y', '0') }}px;
+            --menu-scale-mobile: {{ theme_settings.get('mobile', {}).get('menu-scale', '1.0') }};
+            --drawer-width-mobile: {{ theme_settings.get('mobile', {}).get('drawer-width', '75') }}%;
+        }
+
+        #logo-3d-container {
+            transform-origin: center center !important;
+        }
+
+        /* =========================================================
+           RESET DE LUJO: SIMULACIÓN DE 75% ZOOM Y ARREGLO DE DRAWER
+           ========================================================= */
+
+        /* 1. REDUCCIÓN GLOBAL DE ESCALA */
+        html, body {
+            font-size: 14px !important;
+        }
+
+        main {
+            max-width: 1800px;
+            margin: 0 auto;
+            overflow-x: hidden;
+        }
+
+        /* 2. ARREGLO ESTRUCTURAL DEL MENÚ LATERAL (DRAWER) */
+        .universal-drawer,
+        #side-drawer {
+            width: 320px !important;
+            max-width: 90vw !important;
+            overflow-y: auto !important;
+            overflow-x: hidden !important;
+            display: flex !important;
+            flex-direction: column !important;
+            padding: 30px 20px !important;
+            min-height: 0;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .drawer-nav-links {
+            gap: 24px !important;
+            margin-top: 40px !important;
+            flex-shrink: 0;
+        }
+
+        /* 3. REFINAMIENTO DE LOS ENLACES DEL MENÚ */
+        .drawer-nav-links a {
+            font-size: 12px !important;
+            font-weight: 500 !important;
+            letter-spacing: 3px !important;
+            padding: 10px 0 !important;
+            margin-bottom: 8px !important;
+            display: block;
+            color: #333;
+            text-transform: uppercase;
+            transition: color 0.3s ease, padding-left 0.3s ease;
+        }
+
+        .drawer-nav-links a:hover {
+            color: #cc0000 !important;
+            padding-left: 10px !important;
+        }
+
+        /* 4. PROTECCIÓN DE LA SECCIÓN DE REGIÓN (FONDO DEL DRAWER) */
+        .drawer-region-section {
+            margin-top: auto !important;
+            padding-top: 25px !important;
+            padding-bottom: 20px !important;
+            flex-shrink: 0 !important;
+            border-top: 1px solid rgba(0, 0, 0, 0.05) !important;
+        }
+
+        .drawer-lang-switcher {
+            flex-shrink: 0 !important;
+            margin-top: 16px !important;
+        }
+
+        /* 5. REDUCCIÓN DE BOTONES Y TÍTULOS GIGANTES */
+        .btn-premium-quote {
+            font-size: 11px !important;
+            padding: 14px 35px !important;
+            letter-spacing: 3px !important;
+        }
+
+        h1, h2, h3 {
+            zoom: 0.85;
+        }
+
+        /* =========================================================
+           COMPORTAMIENTO DE APP NATIVA (MOBILE UX)
+           ========================================================= */
+
+        html, body {
+            overscroll-behavior-y: none;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            -webkit-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
+        input, textarea {
+            -webkit-user-select: auto !important;
+            -ms-user-select: auto !important;
+            user-select: auto !important;
+        }
+
+        img {
+            pointer-events: none;
+        }
+
+        /* --- ESTILOS DEL PRELOADER --- */
+        #roak-preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #050505;
+            z-index: 99999999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.8s;
+        }
+
+        .preloader-brand {
+            color: #ffffff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 16px;
+            letter-spacing: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            animation: pulse-glow 2s infinite ease-in-out;
+            margin-left: 12px;
+        }
+
+        @keyframes pulse-glow {
+            0% { opacity: 0.3; filter: blur(1px); }
+            50% { opacity: 1; filter: blur(0px); text-shadow: 0 0 20px rgba(255,255,255,0.2); }
+            100% { opacity: 0.3; filter: blur(1px); }
+        }
+    </style>
+    {% block extra_css %}{% endblock %}
+<style>
+/* =========================================================
+   SCROLL DEFINITIVO Y UX NATIVA (BALANCE PERFECTO)
+   ========================================================= */
+
+html {
+    scrollbar-gutter: stable !important;
+}
+
+body {
+    -webkit-overflow-scrolling: touch !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior-y: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+    -webkit-touch-callout: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+}
+
+main, section, div, .hero-fullscreen-bg, .hero-fullscreen-bg * {
+    touch-action: auto !important;
+    pointer-events: auto;
+}
+
+input, textarea, [contenteditable] {
+    user-select: auto !important;
+    -webkit-user-select: auto !important;
+}
+
+img, svg, video {
+    pointer-events: none !important;
+}
+
+a, button, .btn-premium-quote, select {
+    pointer-events: auto !important;
+}
+
+#page-transition-overlay {
+    pointer-events: none !important;
+    touch-action: none !important;
+}
+
+/* =========================================================
+   NORMALIZACIÓN DE BOTONES (BOTTOM ACTIONS)
+   ========================================================= */
+
+.bottom-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 20px !important;
+    margin-top: 50px !important;
+    margin-bottom: 50px !important;
+}
+
+.bottom-actions .btn,
+.bottom-actions a {
+    padding: 12px 35px !important;
+    font-size: 12px !important;
+    font-weight: 500 !important;
+    letter-spacing: 2px !important;
+    height: auto !important;
+    line-height: normal !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    text-transform: uppercase !important;
+    border-radius: 4px !important;
+    box-sizing: border-box !important;
+}
+
+/* =========================================================
+   REFINAMIENTO DE CABECERA (HEADER PREMIUM ESBELTO)
+   ========================================================= */
+
+:root {
+    --header-height: 75px !important;
+}
+
+header,
+.main-header,
+.site-header,
+.header-symmetrical-clean-light {
+    height: 75px !important;
+    min-height: 75px !important;
+    max-height: 75px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr !important;
+    align-items: center !important;
+}
+
+#logo-3d-container {
+    height: 55px !important;
+    width: 65px !important;
+    min-width: 65px !important;
+    min-height: 55px !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.header-title,
+.header-logo-text,
+.title-roakfit-centered {
+    margin: 0 !important;
+    padding: 0 !important;
+    line-height: 1 !important;
+    max-height: 45px !important;
+    width: auto !important;
+}
+
+.menu-toggle,
+#menu-toggle,
+.staggered-menu-btn {
+    margin: 0 !important;
+    padding: 0 !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+}
+
+/* =========================================================
+   OPTIMIZACIÓN DE RENDIMIENTO (HARDWARE ACCELERATION)
+   ========================================================= */
+
+section:not(.hero-fullscreen-bg),
+footer,
+.project-row,
+.gallery-container {
+    content-visibility: auto !important;
+    contain-intrinsic-size: 1px 800px;
+}
+
+.hero-fullscreen-bg,
+.main-img,
+.img-card img {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+
+/* =========================================================
+   REFINAMIENTO DE CABECERA (IZQUIERDA BLANCA)
+   ========================================================= */
+
+header::before,
+.main-header::before,
+.site-header::before,
+.header-bg,
+.header-left,
+[class*="header-red"] {
+    background-color: #ffffff !important;
+    background: #ffffff !important;
+}
+
+header > div:first-child,
+.main-header > div:first-child {
+    background-color: #ffffff !important;
+}
+
+.header-symmetrical-clean-light,
+.site-header {
+    background: linear-gradient(105deg, #ffffff 35%, #1a1a1a 35.2%) !important;
+}
+
+/* =========================================================
+   CORRECCIÓN GEOMÉTRICA: BLOQUE BLANCO DEL HEADER
+   ========================================================= */
+
+header,
+.main-header,
+.site-header {
+    overflow: hidden !important;
+    align-items: stretch !important;
+}
+
+header > div:first-child,
+.main-header > div:first-child,
+.header-left,
+[class*="header-red"] {
+    height: 100% !important;
+    max-height: 75px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+header::before,
+.main-header::before,
+.site-header::before,
+header::after,
+.main-header::after {
+    display: none !important;
+}
+
+/* =========================================================
+   CARRITO / CART DRAWER
+   ========================================================= */
+
+/* Botón del carrito en el header */
+.cart-icon-btn {
+    position: relative;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #ffffff;
+    font-size: 20px;
+    margin-right: 18px;
+    padding: 0;
+    pointer-events: auto !important;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+}
+
+.cart-icon-btn:hover { color: #cc0000; }
+
+.cart-badge {
+    position: absolute;
+    top: -7px;
+    right: -10px;
+    background: #cc0000;
+    color: #fff;
+    font-size: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+/* Overlay */
+.cart-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 2999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s;
+}
+
+.cart-overlay.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Drawer container */
+.cart-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 380px;
+    max-width: 92vw;
+    height: 100vh;
+    background: #ffffff;
+    z-index: 3000;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: -8px 0 32px rgba(0,0,0,0.12);
+}
+
+.cart-drawer.open {
+    transform: translateX(0);
+}
+
+/* Header del drawer */
+.cart-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 24px;
+    border-bottom: 1px solid #eeeeee;
+    flex-shrink: 0;
+}
+
+.cart-drawer-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #111;
+    margin: 0;
+}
+
+.cart-close-btn {
+    background: none;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+    color: #555;
+    line-height: 1;
+    padding: 0;
+    pointer-events: auto !important;
+    transition: color 0.2s;
+}
+
+.cart-close-btn:hover { color: #cc0000; }
+
+/* Lista de items */
+.cart-items-list {
+    padding: 18px 24px 0;
+    flex-shrink: 0;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.cart-item-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: #111;
+    margin: 0 0 3px;
+}
+
+.cart-item-price {
+    font-size: 13px;
+    color: #666;
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.cart-item-qty {
+    font-size: 12px;
+    color: #aaa;
+    font-family: 'Montserrat', sans-serif;
+    margin-left: 12px;
+    white-space: nowrap;
+}
+
+/* Upsell */
+.cart-upsell-section {
+    margin: 16px 24px;
+    padding: 14px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    overflow-y: auto;
+    flex-shrink: 0;
+}
+
+.upsell-heading {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    margin: 0 0 12px;
+}
+
+.upsell-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.upsell-card {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #eeeeee;
+    transition: border-color 0.2s;
+}
+
+.upsell-card:hover { border-color: #cc0000; }
+
+.upsell-img {
+    width: 46px;
+    height: 46px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-right: 12px;
+    flex-shrink: 0;
+    pointer-events: none;
+}
+
+.upsell-details { flex-grow: 1; }
+
+.upsell-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #111;
+    margin: 0 0 2px;
+}
+
+.upsell-price {
+    font-size: 12px;
+    color: #888;
+    margin: 0;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.add-upsell-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    border: none;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    pointer-events: auto !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+
+.add-upsell-btn:hover { background: #cc0000; }
+.add-upsell-btn.added { background: #28a745; }
+
+/* Footer del drawer */
+.cart-footer {
+    margin-top: auto;
+    padding: 20px 24px;
+    border-top: 1px solid #eeeeee;
+    flex-shrink: 0;
+    background: #fff;
+}
+
+.cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.cart-total-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+}
+
+.cart-total-value {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: #111;
+}
+
+.btn-cart-checkout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    background: #cc0000;
+    color: #fff !important;
+    padding: 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    pointer-events: auto !important;
+    transition: background 0.3s, transform 0.2s;
+}
+
+.btn-cart-checkout:hover {
+    background: #a00000;
+    transform: translateY(-1px);
+}
+
+.cart-footer-note {
+    font-size: 11px;
+    color: #aaa;
+    text-align: center;
+    margin: 10px 0 0;
+    letter-spacing: 0.3px;
+}
+
+/* =========================================================
+   UPSELL INTERNO DEL CARRITO (COMPLETA TU GIMNASIO)
+   ========================================================= */
+
+/* Zona scrollable que contiene items del carrito + upsell */
+.cart-scrollable {
+    flex: 1 1 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    min-height: 0;
+}
+
+.cart-upsell-wrapper {
+    margin: 16px 24px 0;
+    padding-top: 16px;
+    border-top: 1px solid #eeeeee;
+}
+
+.upsell-section-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #aaa;
+    margin: 0 0 12px;
+}
+
+.upsell-scroll-area {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 20px;
+}
+
+.upsell-item {
+    display: flex;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    padding: 8px 10px;
+    transition: border-color 0.2s;
+}
+
+.upsell-item:hover { border-color: #cc0000; }
+
+.upsell-img {
+    width: 42px;
+    height: 42px;
+    object-fit: cover;
+    border-radius: 6px;
+    margin-right: 12px;
+    flex-shrink: 0;
+    background: #f5f5f5;
+    pointer-events: none;
+}
+
+.upsell-info { flex-grow: 1; }
+
+.upsell-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #111;
+    margin: 0 0 2px;
+}
+
+.upsell-price {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    color: #888;
+    margin: 0;
+}
+
+.add-upsell-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #111;
+    color: #fff;
+    border: none;
+    font-size: 20px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    pointer-events: auto !important;
+    transition: background 0.2s;
+}
+
+.add-upsell-btn:hover  { background: #cc0000; }
+.add-upsell-btn.added  { background: #28a745; }
+</style>
+</head>
+<body>
+    <div id="roak-preloader">
+        <div class="preloader-brand">ROAKFIT</div>
+    </div>
+    {% include 'partials/_header.html' %}
+    {% include 'partials/_cart_drawer.html' %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    {% block footer %}
+    {% include 'partials/_footer.html' %}
+    {% endblock %}
+
+    {% include 'partials/_scripts.html' %}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        console.log("Iniciando motor 3D...");
+        const container3D = document.getElementById('logo-3d-container');
+
+        if (container3D) {
+            console.log("Contenedor 3D encontrado. Preparando escena...");
+            const scene3D = new THREE.Scene();
+            // --- 1. RENDERIZADOR ---
+            const renderer3D = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+
+            // 🚀 BALANCE PERFECTO: Calidad Ultra HD (Nítido pero fluido, sin quemar la GPU)
+            const resMultiplier = 5;
+            const internalWidth = container3D.clientWidth * resMultiplier;
+            const internalHeight = container3D.clientHeight * resMultiplier;
+
+            renderer3D.setSize(internalWidth, internalHeight, false);
+            renderer3D.setPixelRatio(window.devicePixelRatio);
+
+            renderer3D.domElement.style.width = '100%';
+            renderer3D.domElement.style.height = '100%';
+            renderer3D.domElement.style.outline = 'none';
+
+            container3D.appendChild(renderer3D.domElement);
+
+            // --- 2. CÁMARA ---
+            const camera3D = new THREE.PerspectiveCamera(45, internalWidth / internalHeight, 0.1, 1000);
+            camera3D.position.z = 5;
+
+            const hemiLight = new THREE.HemisphereLight(0xffffff, 0x444444, 2);
+            hemiLight.position.set(0, 20, 0);
+            scene3D.add(hemiLight);
+            const dirLight = new THREE.DirectionalLight(0xffffff, 2);
+            dirLight.position.set(5, 10, 7);
+            scene3D.add(dirLight);
+
+            const loader3D = new THREE.GLTFLoader();
+            console.log("Intentando cargar: {{ url_for('static', filename='logo3d.glb') }}");
+
+            loader3D.load("{{ url_for('static', filename='logo3d.glb') }}", function(gltf) {
+                console.log("¡ÉXITO! Modelo 3D cargado. Aplicando material premium...");
+                const model = gltf.scene;
+
+                model.traverse((child) => {
+                    if (child.isMesh) {
+                        child.material = new THREE.MeshStandardMaterial({
+                            color: 0xeeeeee,
+                            metalness: 0.9,
+                            roughness: 0.1,
+                            envMapIntensity: 1.0
+                        });
+                    }
+                });
+
+                const box = new THREE.Box3().setFromObject(model);
+                const size = box.getSize(new THREE.Vector3());
+                const center = box.getCenter(new THREE.Vector3());
+
+                model.position.sub(center);
+
+                const maxDim = Math.max(size.x, size.y, size.z);
+                const desiredSize = 2.0;
+                model.scale.setScalar(desiredSize / maxDim);
+
+                const group = new THREE.Group();
+                group.add(model);
+                scene3D.add(group);
+
+                // --- 3. ANIMACIÓN DE ROTACIÓN 360 CONTINUA ---
+                group.rotation.y = 0;
+
+                gsap.to(group.rotation, {
+                    y: Math.PI * 2,
+                    duration: 8,
+                    ease: "none",
+                    repeat: -1
+                });
+
+            }, undefined, function(error) {
+                console.error("ERROR CRÍTICO: No se pudo cargar el archivo .glb", error);
+            });
+
+            function animate3D() {
+                requestAnimationFrame(animate3D);
+                renderer3D.render(scene3D, camera3D);
+            }
+            animate3D();
+
+            // --- 3. REDIMENSIONAMIENTO 4K ---
+            window.addEventListener('resize', () => {
+                if (container3D.clientWidth > 0) {
+                    const newW = container3D.clientWidth * resMultiplier;
+                    const newH = container3D.clientHeight * resMultiplier;
+                    camera3D.aspect = newW / newH;
+                    camera3D.updateProjectionMatrix();
+                    renderer3D.setSize(newW, newH, false);
+                }
+            });
+        } else {
+            console.error("No se encontró el contenedor del logo en esta página.");
+        }
+    </script>
+
+    <script>
+        function cambiarRegion(codigo) {
+            fetch('/set-region/' + codigo)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.status === 'success') {
+                        window.location.reload(true);
+                    }
+                })
+                .catch(err => console.error("Error al cambiar divisa:", err));
+        }
+    </script>
+    {% block extra_js %}{% endblock %}
+<script>
+    /* =========================================================
+       LÓGICA DEL CARRITO (UI – SIN BACKEND)
+       ========================================================= */
+    (function () {
+        // Estado del carrito: el Gym Closet siempre está presente
+        const BASE_PRICE = 17500.00;
+        const cart = {
+            extras: {},  // { "Olympic Bar": { price: 10, qty: 1 }, ... }
+        };
+
+        const cartToggleBtn = document.getElementById('cart-toggle');
+        const cartCloseBtn  = document.getElementById('cart-close');
+        const cartDrawer    = document.getElementById('cart-drawer');
+        const cartOverlay   = document.getElementById('cart-overlay');
+        const cartBadge     = document.getElementById('cart-badge');
+        const cartTotalEl   = document.getElementById('cart-total-value');
+        const cartItemsList = document.getElementById('cart-items-list');
+        const gymClosePriceEl = document.getElementById('gym-closet-price');
+
+        function openCart() {
+            if (cartDrawer) cartDrawer.classList.add('open');
+            if (cartOverlay) cartOverlay.classList.add('open');
+        }
+
+        function closeCart() {
+            if (cartDrawer) cartDrawer.classList.remove('open');
+            if (cartOverlay) cartOverlay.classList.remove('open');
+        }
+
+        function formatPrice(val) {
+            return new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR' }).format(val);
+        }
+
+        function updateTotal() {
+            let extras = 0;
+            let extraCount = 0;
+            Object.values(cart.extras).forEach(function (item) {
+                extras += item.price * item.qty;
+                extraCount += item.qty;
+            });
+
+            const total = BASE_PRICE + extras;
+
+            if (cartTotalEl) cartTotalEl.textContent = formatPrice(total);
+            if (gymClosePriceEl) gymClosePriceEl.textContent = formatPrice(BASE_PRICE);
+
+            // Badge: 1 (gym closet) + extras
+            const totalItems = 1 + extraCount;
+            if (cartBadge) {
+                cartBadge.textContent = totalItems;
+                cartBadge.style.display = totalItems > 1 ? 'flex' : 'none';
+            }
+        }
+
+        function addExtraToList(name, price) {
+            // Si ya existe en la lista, sólo incrementa qty
+            if (cart.extras[name]) {
+                cart.extras[name].qty += 1;
+                const existingEl = document.getElementById('cart-extra-' + name.replace(/\s+/g, '-'));
+                if (existingEl) {
+                    const qtyEl = existingEl.querySelector('.cart-item-qty');
+                    if (qtyEl) qtyEl.textContent = '×' + cart.extras[name].qty;
+                }
+                return;
+            }
+
+            cart.extras[name] = { price: parseFloat(price), qty: 1 };
+
+            const row = document.createElement('div');
+            row.className = 'cart-item';
+            row.id = 'cart-extra-' + name.replace(/\s+/g, '-');
+            row.innerHTML =
+                '<div class="cart-item-info">' +
+                    '<p class="cart-item-name">' + name + '</p>' +
+                    '<p class="cart-item-price">' + formatPrice(parseFloat(price)) + '</p>' +
+                '</div>' +
+                '<span class="cart-item-qty">×1</span>';
+
+            if (cartItemsList) cartItemsList.appendChild(row);
+        }
+
+        // Inicializar precio del Gym Closet
+        updateTotal();
+
+        // Abrir / cerrar
+        if (cartToggleBtn) cartToggleBtn.addEventListener('click', openCart);
+        if (cartCloseBtn)  cartCloseBtn.addEventListener('click', closeCart);
+        if (cartOverlay)   cartOverlay.addEventListener('click', closeCart);
+
+        // Botones de upsell (cart drawer)
+        document.querySelectorAll('.add-upsell-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const name  = btn.getAttribute('data-product');
+                const price = btn.getAttribute('data-price');
+                addExtraToList(name, price);
+                updateTotal();
+                btn.classList.add('added');
+                btn.textContent = '✓';
+                setTimeout(function () {
+                    btn.classList.remove('added');
+                    btn.textContent = '+';
+                }, 1200);
+            });
+        });
+
+    })();
+</script>
+<script>
+    // Permitir scroll nativo, solo bloquear zoom de pellizco
+    document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('gesturestart', function(e) {
+            e.preventDefault();
+        }, { passive: false });
+    });
+</script>
+<script>
+    // PRELOADER INTELIGENTE: Solo se muestra en la primera carga de la sesión
+    document.addEventListener('DOMContentLoaded', function() {
+        const preloader = document.getElementById('roak-preloader');
+
+        if (!sessionStorage.getItem('roakfit_preloader_shown')) {
+            window.addEventListener('load', function() {
+                if (preloader) {
+                    setTimeout(() => {
+                        preloader.style.opacity = '0';
+                        setTimeout(() => {
+                            preloader.style.display = 'none';
+                            sessionStorage.setItem('roakfit_preloader_shown', 'true');
+                        }, 800);
+                    }, 400);
+                }
+            });
+        } else {
+            if (preloader) {
+                preloader.style.display = 'none';
+            }
+        }
+    });
+</script>
+</body>
+</html>

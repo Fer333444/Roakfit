@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor - Floufitness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Questrial&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #e8e8e8;
+            --card: #ffffff;
+            --text: #1a1a1a;
+            --muted: #666;
+            --border: #ddd;
+            --accent: #000;
+            --success: #1b7f3a;
+            --warning: #9a6700;
+            --font-titles: 'Poppins', sans-serif;
+            --font-text: 'Questrial', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-text);
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 40px 24px 60px;
+        }
+
+        h1, h2 { font-family: var(--font-titles); font-weight: 500; }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--text);
+            font-size: 14px;
+            display: inline-block;
+            transition: color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+        }
+        nav ul li a:hover {
+            color: #D4AF37;
+            transform: translateY(-3px);
+        }
+        .dropdown { border: 1px solid #000; padding: 5px 15px; border-radius: 20px; }
+        nav ul li a.dropdown:hover {
+            border-color: #D4AF37;
+            transform: translateY(-3px);
+        }
+
+        .dashboard {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .dashboard-wide {
+            max-width: 100%;
+        }
+
+        .visual-editor-container label {
+            display: block;
+            font-size: 12px;
+            color: #666;
+            margin: 10px 0 4px;
+        }
+
+        .visual-editor-container h4 {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .dashboard-header {
+            margin-bottom: 32px;
+        }
+
+        .dashboard-header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .dashboard-header p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .dashboard-header a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 13px;
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 6px;
+            background: var(--card);
+            display: inline-block;
+            margin-top: 16px;
+        }
+
+        .alert {
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: #e8f5ec;
+            color: var(--success);
+            border: 1px solid #b8dfc4;
+        }
+
+        .alert-warning {
+            background: #fff8e6;
+            color: var(--warning);
+            border: 1px solid #f0d998;
+        }
+
+        .card {
+            background: var(--card);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            padding: 28px 32px;
+            margin-bottom: 24px;
+        }
+
+        .card h2 {
+            font-size: 18px;
+            margin-bottom: 6px;
+        }
+
+        .card-subtitle {
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 24px;
+        }
+
+        .subsection-title {
+            font-family: var(--font-titles);
+            font-size: 15px;
+            font-weight: 500;
+            margin: 28px 0 8px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .subsection-desc {
+            color: var(--muted);
+            font-size: 12px;
+            margin-bottom: 16px;
+        }
+
+        .upload-grid {
+            display: grid;
+            gap: 18px;
+        }
+
+        .upload-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 16px 18px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #fafafa;
+        }
+
+        .upload-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .upload-info label {
+            display: block;
+            font-family: var(--font-titles);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .upload-info .current-file {
+            font-size: 12px;
+            color: var(--muted);
+        }
+
+        .file-input-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            font-size: 13px;
+            max-width: 240px;
+        }
+
+        .preview-thumb {
+            width: 72px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: #eee;
+        }
+
+        .preview-thumb.video-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: var(--muted);
+            width: auto;
+            min-width: 72px;
+            padding: 0 8px;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 8px;
+        }
+
+        .btn-save {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 32px;
+            font-family: var(--font-titles);
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .btn-save:hover {
+            background: #222;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 24px 16px 40px;
+                overflow-x: hidden;
+            }
+
+            h1 { font-size: 22px; }
+            h2 { font-size: 18px; }
+
+            .dashboard-header h1 {
+                font-size: 22px;
+            }
+
+            .card {
+                padding: 20px 16px;
+            }
+
+            .upload-item {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .upload-info {
+                min-width: 0;
+            }
+
+            .file-input-wrapper {
+                width: 100%;
+            }
+
+            .file-input-wrapper input[type="file"] {
+                max-width: 100%;
+                width: 100%;
+                min-height: 44px;
+                font-size: 14px;
+            }
+
+            .preview-thumb {
+                align-self: flex-start;
+            }
+
+            .form-actions {
+                justify-content: stretch;
+            }
+
+            .btn-save {
+                width: 100%;
+                padding: 16px;
+            }
+
+            img {
+                max-width: 100%;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard dashboard-wide">
+        <div class="dashboard-header">
+            <h1>Editor de medios y diseño</h1>
+            <p>Sube imágenes (.jpg, .png) o videos (.mp4) y ajusta la posición de los logos en tiempo real.</p>
+            <a href="{{ url_for('home') }}">← Volver al sitio</a>
+        </div>
+
+        {% if message %}
+        <div class="alert alert-{{ message_type }}">{{ message }}</div>
+        {% endif %}
+
+        <form action="{{ url_for('editor') }}" method="post" enctype="multipart/form-data">
+            <div class="card">
+                <h2>Página de Inicio (Index)</h2>
+                <p class="card-subtitle">Reemplaza las imágenes o videos de las secciones principales.</p>
+                <div class="upload-grid">
+                    {% for field_name, base_name, label in editor_fields['index'] %}
+                    {% set current = current_media[base_name] %}
+                    <div class="upload-item">
+                        <div class="upload-info">
+                            <label for="{{ field_name }}">{{ label }}</label>
+                            <span class="current-file">Actual: {{ current.filename }} ({{ current.type }})</span>
+                        </div>
+                        {% if current.type == 'image' %}
+                        <img class="preview-thumb" src="{% if current.version %}{{ url_for('static', filename=current.filename, v=current.version) }}{% else %}{{ url_for('static', filename=current.filename) }}{% endif %}" alt="{{ label }}">
+                        {% else %}
+                        <span class="preview-thumb video-badge">VIDEO</span>
+                        {% endif %}
+                        <div class="file-input-wrapper">
+                            <input type="file" id="{{ field_name }}" name="{{ field_name }}" accept="image/*,video/mp4,video/webm">
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Página de Proyectos</h2>
+                <p class="card-subtitle">Reemplaza las fotos o videos de cada proyecto.</p>
+                <div class="upload-grid">
+                    {% for field_name, base_name, label in editor_fields['projects'] %}
+                    {% set current = current_media[base_name] %}
+                    <div class="upload-item">
+                        <div class="upload-info">
+                            <label for="{{ field_name }}">{{ label }}</label>
+                            <span class="current-file">Actual: {{ current.filename }} ({{ current.type }})</span>
+                        </div>
+                        {% if current.type == 'image' %}
+                        <img class="preview-thumb" src="{% if current.version %}{{ url_for('static', filename=current.filename, v=current.version) }}{% else %}{{ url_for('static', filename=current.filename) }}{% endif %}" alt="{{ label }}">
+                        {% else %}
+                        <span class="preview-thumb video-badge">VIDEO</span>
+                        {% endif %}
+                        <div class="file-input-wrapper">
+                            <input type="file" id="{{ field_name }}" name="{{ field_name }}" accept="image/*,video/mp4,video/webm">
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <h3 class="subsection-title">Detalles de Proyectos (Galería Interna)</h3>
+                <p class="subsection-desc">Imágenes apiladas en la vista de detalle de cada proyecto (3 fotos por proyecto).</p>
+                <div class="upload-grid">
+                    {% for field_name, base_name, label in editor_fields['project_details'] %}
+                    {% set current = current_media[base_name] %}
+                    <div class="upload-item">
+                        <div class="upload-info">
+                            <label for="{{ field_name }}">{{ label }}</label>
+                            <span class="current-file">Actual: {{ current.filename }} ({{ current.type }})</span>
+                        </div>
+                        {% if current.type == 'image' %}
+                        <img class="preview-thumb" src="{% if current.version %}{{ url_for('static', filename=current.filename, v=current.version) }}{% else %}{{ url_for('static', filename=current.filename) }}{% endif %}" alt="{{ label }}">
+                        {% else %}
+                        <span class="preview-thumb video-badge">VIDEO</span>
+                        {% endif %}
+                        <div class="file-input-wrapper">
+                            <input type="file" id="{{ field_name }}" name="{{ field_name }}" accept="image/*,video/mp4,video/webm">
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-save">Guardar Cambios</button>
+            </div>
+        </form>
+
+        <div class="visual-editor-container" style="display: flex; height: 80vh; border: 1px solid #ddd; border-radius: 8px; overflow: hidden; margin-top: 40px;">
+
+            <div class="controls-sidebar" style="width: 350px; background: #f8f9fa; padding: 20px; overflow-y: auto; border-right: 1px solid #ddd;">
+                <h3 style="font-size: 18px; margin-bottom: 20px;">🎨 Posición y Tamaños</h3>
+
+                <div class="device-toggle" style="display: flex; gap: 10px; margin-bottom: 20px;">
+                    <button type="button" id="btn-desktop" style="flex: 1; padding: 10px; background: #333; color: white; border: none; border-radius: 5px; cursor: pointer;">💻 PC</button>
+                    <button type="button" id="btn-mobile" style="flex: 1; padding: 10px; background: #ddd; color: #333; border: none; border-radius: 5px; cursor: pointer;">📱 Móvil</button>
+                </div>
+
+                <div style="margin-bottom: 20px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                    <h4>Logo 'R' (Alas)</h4>
+                    <label>Tamaño (Scale)</label>
+                    <input type="range" id="r-scale" min="0.1" max="10" step="0.1" value="1.6" style="width: 100%;">
+
+                    <label>Mover Izq / Der (X)</label>
+                    <input type="range" id="r-x" min="-100" max="100" step="1" value="0" style="width: 100%;">
+
+                    <label>Mover Arriba / Abajo (Y)</label>
+                    <input type="range" id="r-y" min="-100" max="100" step="1" value="0" style="width: 100%;">
+                </div>
+
+                <div style="margin-bottom: 20px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                    <h4>Texto 'ROAKFIT'</h4>
+                    <label>Tamaño (Scale)</label>
+                    <input type="range" id="text-scale" min="0.5" max="3" step="0.1" value="1.6" style="width: 100%;">
+
+                    <label>Mover Izq / Der (X)</label>
+                    <input type="range" id="text-x" min="-100" max="100" step="1" value="0" style="width: 100%;">
+
+                    <label>Mover Arriba / Abajo (Y)</label>
+                    <input type="range" id="text-y" min="-100" max="100" step="1" value="0" style="width: 100%;">
+                </div>
+
+                <div style="margin-bottom: 20px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.05);">
+                    <h4>Menú y Drawer</h4>
+
+                    <label>Tamaño 3 Líneas (Scale)</label>
+                    <input type="range" id="menu-scale" min="0.5" max="2.5" step="0.1" value="1.0" style="width: 100%;">
+
+                    <label>Ancho del Drawer (PC: px / Móvil: %)</label>
+                    <input type="range" id="drawer-width" min="30" max="800" step="1" value="450" style="width: 100%;">
+                </div>
+
+                <button type="button" id="save-layout-btn" style="width: 100%; padding: 12px; background: #b21e27; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold;">💾 Guardar Diseño</button>
+            </div>
+
+            <div class="preview-area" style="flex: 1; background: #ccc; display: flex; justify-content: center; align-items: flex-start; overflow: auto;">
+                <iframe id="preview-frame" src="{{ url_for('home') }}" style="width: 100%; height: 100%; border: none;"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const frame = document.getElementById('preview-frame');
+        let currentMode = 'desktop';
+
+        const state = {
+            desktop: { 'r-scale': 1.6, 'r-x': 0, 'r-y': 0, 'text-scale': 1.6, 'text-x': 0, 'text-y': 0, 'menu-scale': 1.0, 'drawer-width': 450 },
+            mobile: { 'r-scale': 1.6, 'r-x': 0, 'r-y': 0, 'text-scale': 1.6, 'text-x': 0, 'text-y': 0, 'menu-scale': 1.0, 'drawer-width': 75 }
+        };
+
+        const inputs = [
+            { id: 'r-scale', varName: '--logo-r-scale', suffix: '' },
+            { id: 'r-x', varName: '--logo-r-x', suffix: 'px' },
+            { id: 'r-y', varName: '--logo-r-y', suffix: 'px' },
+            { id: 'text-scale', varName: '--text-scale', suffix: '' },
+            { id: 'text-x', varName: '--text-x', suffix: 'px' },
+            { id: 'text-y', varName: '--text-y', suffix: 'px' },
+            { id: 'menu-scale', varName: '--menu-scale', suffix: '' },
+            { id: 'drawer-width', varName: '--drawer-width', suffixDesktop: 'px', suffixMobile: '%' }
+        ];
+
+        function injectToIframe(varName, value, suffix) {
+            if (!frame.contentWindow) return;
+            const finalVar = currentMode === 'mobile' ? `${varName}-mobile` : varName;
+            frame.contentWindow.document.documentElement.style.setProperty(finalVar, value + suffix);
+        }
+
+        function getSuffix(input, mode) {
+            if (input.id === 'drawer-width') {
+                return mode === 'desktop' ? input.suffixDesktop : input.suffixMobile;
+            }
+            return input.suffix;
+        }
+
+        function applyModeToIframe(mode) {
+            if (!frame.contentWindow) return;
+            const root = frame.contentWindow.document.documentElement;
+            inputs.forEach(function(input) {
+                const val = state[mode][input.id];
+                const varName = mode === 'mobile' ? `${input.varName}-mobile` : input.varName;
+                const suffix = getSuffix(input, mode);
+                root.style.setProperty(varName, val + suffix);
+            });
+        }
+
+        function applyAllModesToIframe() {
+            applyModeToIframe('desktop');
+            applyModeToIframe('mobile');
+        }
+
+        function loadState() {
+            inputs.forEach(function(input) {
+                const el = document.getElementById(input.id);
+                el.value = state[currentMode][input.id];
+                if (input.id === 'drawer-width') {
+                    el.max = currentMode === 'desktop' ? 800 : 100;
+                }
+            });
+            applyModeToIframe(currentMode);
+        }
+
+        document.getElementById('btn-desktop').addEventListener('click', function() {
+            state[currentMode] = Object.fromEntries(inputs.map(function(input) {
+                return [input.id, document.getElementById(input.id).value];
+            }));
+            currentMode = 'desktop';
+            frame.style.width = '100%';
+            frame.style.margin = '0';
+            document.getElementById('btn-desktop').style.background = '#333';
+            document.getElementById('btn-desktop').style.color = 'white';
+            document.getElementById('btn-mobile').style.background = '#ddd';
+            document.getElementById('btn-mobile').style.color = '#333';
+            loadState();
+        });
+
+        document.getElementById('btn-mobile').addEventListener('click', function() {
+            state[currentMode] = Object.fromEntries(inputs.map(function(input) {
+                return [input.id, document.getElementById(input.id).value];
+            }));
+            currentMode = 'mobile';
+            frame.style.width = '375px';
+            frame.style.margin = '0 auto';
+            document.getElementById('btn-mobile').style.background = '#333';
+            document.getElementById('btn-mobile').style.color = 'white';
+            document.getElementById('btn-desktop').style.background = '#ddd';
+            document.getElementById('btn-desktop').style.color = '#333';
+            loadState();
+        });
+
+        inputs.forEach(function(input) {
+            document.getElementById(input.id).addEventListener('input', function(e) {
+                const val = e.target.value;
+                state[currentMode][input.id] = val;
+                const suffix = getSuffix(input, currentMode);
+                injectToIframe(input.varName, val, suffix);
+            });
+        });
+
+        const serverTheme = {{ theme_settings | tojson }};
+        if (serverTheme.desktop) {
+            Object.assign(state.desktop, serverTheme.desktop);
+        }
+        if (serverTheme.mobile) {
+            Object.assign(state.mobile, serverTheme.mobile);
+        }
+
+        frame.addEventListener('load', applyAllModesToIframe);
+
+        const saveBtn = document.getElementById('save-layout-btn');
+
+        if (saveBtn) {
+            saveBtn.addEventListener('click', () => {
+                state[currentMode] = Object.fromEntries(inputs.map(function(input) {
+                    return [input.id, document.getElementById(input.id).value];
+                }));
+                saveBtn.textContent = "⏳ Guardando...";
+
+                fetch('/api/save-theme', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(state)
+                })
+                .then(res => res.json())
+                .then(data => {
+                    applyAllModesToIframe();
+                    saveBtn.textContent = "✅ ¡Guardado!";
+                    setTimeout(() => saveBtn.textContent = "💾 Guardar Diseño", 2000);
+                })
+                .catch(err => {
+                    saveBtn.textContent = "❌ Error";
+                    console.error(err);
+                    setTimeout(() => saveBtn.textContent = "💾 Guardar Diseño", 2000);
+                });
+            });
+        }
+
+        loadState();
+    </script>
+</body>
+</html>

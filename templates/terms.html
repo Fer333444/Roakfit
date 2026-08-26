@@ -1,0 +1,207 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}{{ _('Terms & Conditions') }} | ROAKFIT{% endblock %}
+
+{% block extra_css %}
+<style>
+    .legal-page {
+        background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+        min-height: 0;
+        padding: 40px 5vw 80px;
+        color: #cccccc;
+        font-family: 'Montserrat', sans-serif;
+        opacity: 1 !important;
+        transform: none !important;
+        visibility: visible !important;
+    }
+
+    .legal-container {
+        max-width: 860px;
+        margin: 0 auto;
+    }
+
+    .legal-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #cc0000;
+        margin-bottom: 16px;
+    }
+
+    .legal-page h1 {
+        font-family: 'Questrial', sans-serif;
+        font-size: 42px;
+        font-weight: 400;
+        color: #ffffff;
+        letter-spacing: 1px;
+        margin: 0 0 12px;
+    }
+
+    .legal-updated {
+        font-size: 12px;
+        color: #777;
+        margin-bottom: 40px;
+        letter-spacing: 0.5px;
+    }
+
+    .legal-entity-box {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-left: 3px solid #cc0000;
+        padding: 22px 26px;
+        margin-bottom: 50px;
+        border-radius: 4px;
+        font-size: 14px;
+        line-height: 1.7;
+        color: #ffffff;
+        opacity: 0.95;
+    }
+
+    .legal-entity-box strong {
+        font-weight: 700;
+    }
+
+    .legal-page h2 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #ffffff;
+        margin: 42px 0 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .legal-page p {
+        font-size: 14px;
+        line-height: 1.85;
+        color: #aaaaaa;
+        margin: 0 0 16px;
+    }
+
+    .legal-page ul {
+        margin: 0 0 20px;
+        padding-left: 22px;
+    }
+
+    .legal-page li {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #aaaaaa;
+        margin-bottom: 8px;
+    }
+
+    .legal-page a {
+        color: #ffffff;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .legal-page a:hover {
+        color: #cc0000;
+    }
+
+    @media (max-width: 768px) {
+        .legal-page { padding: 28px 5vw 60px; }
+        .legal-page h1 { font-size: 28px; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="legal-page">
+    <div class="legal-container">
+        <div class="legal-label">{{ _('Legal') }}</div>
+        <h1>{{ _('Terms & Conditions') }}</h1>
+        <p class="legal-updated">{{ _('Last updated:') }} August 2026</p>
+
+        <div class="legal-entity-box">
+            <strong>ROAKFIT</strong> é uma marca operada por <strong>VONTADE FAVORITA - LDA</strong> | NIPC: 519346327 | Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal.<br>
+            Contacto: <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a>
+        </div>
+
+        <h2>{{ _('Informação Legal e Titularidade do Site') }}</h2>
+        <p>{{ _('Este website e a marca comercial ROAKFIT são detidos e operados integralmente pela entidade legal:') }}</p>
+        <ul>
+            <li><strong>{{ _('Denominação Social:') }}</strong> VONTADE FAVORITA - LDA</li>
+            <li><strong>{{ _('NIPC / NIF:') }}</strong> 519346327</li>
+            <li><strong>{{ _('Sede:') }}</strong> Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal</li>
+            <li><strong>{{ _('E-mail de contacto legal:') }}</strong> <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a></li>
+        </ul>
+        <p>{{ _('Todas as transações, contratos de compra e venda, faturas e operações comerciais efetuadas através desta plataforma são legal e formalmente processadas pela VONTADE FAVORITA - LDA de acordo com a legislação em vigor em Portugal e na União Europeia.') }}</p>
+
+        <h2>1. {{ _('General information') }}</h2>
+        <p>{{ _('These Terms & Conditions govern access to and use of the ROAKFIT website and the purchase of gym machines, accessories and related services. By browsing the site, requesting a quotation or placing an order, you accept these Terms.') }}</p>
+        <p>{{ _('The seller is:') }}</p>
+        <ul>
+            <li><strong>VONTADE FAVORITA - LDA</strong></li>
+            <li>NIPC: 519346327</li>
+            <li>Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal</li>
+            <li>{{ _('Brand:') }} <strong>ROAKFIT</strong></li>
+            <li>{{ _('Contact:') }} <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a></li>
+        </ul>
+
+        <h2>2. {{ _('Products and quotations') }}</h2>
+        <p>{{ _('ROAKFIT specialises in premium fold-away gym systems and fitness accessories. Product descriptions, dimensions and images are provided for guidance. Due to the bespoke nature of many installations, final specifications may be confirmed in a written quotation.') }}</p>
+        <p>{{ _('Prices displayed on the website may be indicative. A formal quotation may be required for Gym Closet units, custom finishes, shipping and installation. Prices are shown in the applicable currency for your selected region and may include or exclude VAT as indicated.') }}</p>
+
+        <h2>3. {{ _('Orders and contract formation') }}</h2>
+        <ul>
+            <li>{{ _('A request for quotation does not constitute a binding contract.') }}</li>
+            <li>{{ _('A contract is formed when we confirm your order in writing (email) after acceptance of the quotation and, where applicable, receipt of payment or deposit.') }}</li>
+            <li>{{ _('You confirm that the information provided (delivery address, contact details, space measurements) is accurate.') }}</li>
+        </ul>
+
+        <h2>4. {{ _('Payment') }}</h2>
+        <p>{{ _('Payments are processed securely through our payment partners (including Stripe) or by bank transfer as agreed in the quotation. We do not store full card details on our servers. Ownership of goods passes to the customer upon full payment, subject to delivery terms.') }}</p>
+
+        <h2>5. {{ _('Delivery and installation') }}</h2>
+        <ul>
+            <li>{{ _('Delivery times are estimates and may vary depending on customisation, manufacturing and logistics.') }}</li>
+            <li>{{ _('International shipping may be subject to customs duties, import taxes and local fees payable by the customer unless otherwise agreed.') }}</li>
+            <li>{{ _('Professional installation, where offered, will be specified in the quotation. Access requirements and site readiness are the customer’s responsibility unless otherwise agreed.') }}</li>
+        </ul>
+
+        <h2>6. {{ _('Right of withdrawal (14 days)') }}</h2>
+        <p>{{ _('If you are a consumer in the European Union / European Economic Area purchasing online, you generally have the right to withdraw from the contract within 14 days of receiving the goods, without giving any reason, in accordance with Directive 2011/83/EU and applicable national law.') }}</p>
+        <ul>
+            <li>{{ _('To exercise withdrawal, notify us clearly at') }} <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a> {{ _('within the 14-day period.') }}</li>
+            <li>{{ _('You must return the goods without undue delay and in any event within 14 days of informing us of withdrawal, unless we arrange collection.') }}</li>
+            <li>{{ _('Goods must be returned unused, complete and in suitable packaging. You may be liable for diminished value resulting from handling beyond what is necessary to establish the nature and functioning of the goods.') }}</li>
+            <li>{{ _('Refunds will be issued using the same payment method within 14 days of receiving the returned goods or proof of return, as required by law.') }}</li>
+            <li>{{ _('Exceptions: the right of withdrawal may not apply to clearly customised or bespoke goods made to your specifications, or other exceptions permitted by consumer law. This will be stated in your quotation where relevant.') }}</li>
+        </ul>
+
+        <h2>7. {{ _('Warranty') }}</h2>
+        <p>{{ _('Under EU consumer law, you are entitled to a legal guarantee of conformity for goods. In addition, ROAKFIT products may benefit from a commercial warranty as specified in your order documentation.') }}</p>
+        <ul>
+            <li>{{ _('Legal guarantee: consumers are generally entitled to remedies for lack of conformity existing at the time of delivery (typically for a minimum period under applicable national law).') }}</li>
+            <li>{{ _('Commercial warranty: duration and coverage (structure, mechanisms, finishes) are confirmed in writing with your purchase.') }}</li>
+            <li>{{ _('Warranty does not cover damage caused by misuse, improper installation (if not performed by us), unauthorised modifications, or normal wear and tear.') }}</li>
+            <li>{{ _('To claim warranty support, contact') }} <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a> {{ _('with your order details and a description of the issue.') }}</li>
+        </ul>
+
+        <h2>8. {{ _('Returns outside the withdrawal period') }}</h2>
+        <p>{{ _('Returns outside the statutory 14-day withdrawal window may only be accepted at our discretion or where required by law (e.g. defective products). Defective goods will be repaired, replaced or refunded in accordance with applicable consumer rights.') }}</p>
+
+        <h2>9. {{ _('Liability') }}</h2>
+        <p>{{ _('Nothing in these Terms excludes or limits liability for death or personal injury caused by negligence, fraud, or any liability that cannot be excluded under Portuguese or EU law. Subject to the foregoing, our liability for claims arising from the sale of products is limited to the price paid for the relevant goods, to the maximum extent permitted by law.') }}</p>
+
+        <h2>10. {{ _('Intellectual property') }}</h2>
+        <p>{{ _('All content on this website (including logos, designs, texts, images and product concepts) is protected by intellectual property rights belonging to VONTADE FAVORITA - LDA / ROAKFIT or its licensors. You may not copy, reproduce or use such content without prior written permission.') }}</p>
+
+        <h2>11. {{ _('Governing law and disputes') }}</h2>
+        <p>{{ _('These Terms are governed by the laws of Portugal, without prejudice to mandatory consumer protection rules of your country of residence within the EU/EEA. Consumers may also use the European Online Dispute Resolution platform:') }} <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr</a>.</p>
+
+        <h2>12. {{ _('Contact') }}</h2>
+        <p>{{ _('For questions about these Terms, orders or after-sales support:') }}</p>
+        <ul>
+            <li><strong>VONTADE FAVORITA - LDA</strong> | NIPC: 519346327 | Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal</li>
+            <li>{{ _('Email:') }} <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a></li>
+        </ul>
+        <p><strong>ROAKFIT</strong> é uma marca operada por <strong>VONTADE FAVORITA - LDA</strong> | NIPC: 519346327 | Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal. Contacto: <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a></p>
+    </div>
+</section>
+{% endblock %}

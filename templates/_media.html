@@ -1,0 +1,10 @@
+{% macro render_media(base_name, alt='', hero=False) %}
+{% set m = get_media(base_name) %}
+{% if m.type == 'video' %}
+<video autoplay loop muted playsinline{% if not hero %} preload="metadata"{% endif %}>
+    <source src="{% if m.version %}{{ url_for('static', filename=m.filename, v=m.version) }}{% else %}{{ url_for('static', filename=m.filename) }}{% endif %}" type="{{ m.mime_type }}">
+</video>
+{% else %}
+<img src="{% if m.version %}{{ url_for('static', filename=m.filename, v=m.version) }}{% else %}{{ url_for('static', filename=m.filename) }}{% endif %}" alt="{{ alt }}"{% if not hero %} loading="lazy"{% endif %}>
+{% endif %}
+{% endmacro %}

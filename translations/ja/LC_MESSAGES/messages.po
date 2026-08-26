@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Floufitness 1.0\n"
+"Language: ja\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid " - 2600 mm wide / 2600 mm length / 2200 mm height"
+msgstr " - 幅 2600 mm / 長さ 2600 mm / 高さ 2200 mm"
+
+msgid " - 2600 mm width / 2200 mm height / 550 mm depth"
+msgstr " - 幅 2600 mm / 高さ 2200 mm / 奥行 550 mm"
+
+msgid "4 Reviews"
+msgstr "4件のレビュー"
+
+msgid "Back"
+msgstr "戻る"
+
+msgid "Before placing an order, we highly recommend scheduling a consultation with our team. A short call can go a long way in ensuring the final result aligns perfectly with your expectations."
+msgstr "ご注文前に、ぜひチームとのコンサルテーションをご予約ください。短いお電話でも、最終結果がご期待に完璧に沿うための大きな一歩になります。"
+
+msgid "Company registration number: 16000074"
+msgstr "会社登録番号：16000074"
+
+msgid "Consulting"
+msgstr "コンサルティング"
+
+msgid "Contact Us"
+msgstr "お問い合わせ"
+
+msgid "Contact us"
+msgstr "お問い合わせ"
+
+msgid "Design"
+msgstr "デザイン"
+
+msgid "Designed and crafted in England"
+msgstr "イングランドで設計・製作"
+
+msgid "Dimensions (folded)"
+msgstr "寸法（折りたたみ時）"
+
+msgid "Dimensions (unfolded)"
+msgstr "寸法（展開時）"
+
+msgid "Engineered for"
+msgstr "妥協なき"
+
+msgid "Enquire now"
+msgstr "お問い合わせ"
+
+msgid "Equipment storage units..."
+msgstr "器具収納ユニット..."
+
+msgid "Every project is different, and so are your design preferences. That's why we offer a flexible design process that takes into account both colour selection and the specific requirements of your installation space."
+msgstr "プロジェクトもデザインの好みも一つとして同じではありません。色の選択から設置スペースの要件まで、柔軟なデザインプロセスで対応いたします。"
+
+msgid "Floufitness Limited"
+msgstr "Floufitness Limited"
+
+msgid "Geneva, Switzerland"
+msgstr "ジュネーブ、スイス"
+
+msgid "Gym Closet"
+msgstr "Gym Closet"
+
+msgid "Gym Closet ∨"
+msgstr "Gym Closet ∨"
+
+msgid "High-quality natural wood"
+msgstr "高品質な天然木"
+
+msgid "If you're an interior designer or an individual with personalisation requests for your project, please contact us."
+msgstr "インテリアデザイナーの方、またはプロジェクトのカスタマイズをご希望の方は、お気軽にお問い合わせください。"
+
+msgid "Individualised projects"
+msgstr "個別プロジェクト"
+
+msgid "Integrated weightlifting platform..."
+msgstr "統合ウェイトリフティングプラットフォーム..."
+
+msgid "Language"
+msgstr "言語"
+
+msgid "Marylebone, London, England"
+msgstr "メリルボーン、ロンドン、イングランド"
+
+msgid "Our projects"
+msgstr "プロジェクト一覧"
+
+msgid "Premium finishes"
+msgstr "プレミアム仕上げ"
+
+msgid "Pricing"
+msgstr "料金"
+
+msgid "Privacy Policy"
+msgstr "プライバシーポリシー"
+
+msgid "Projects"
+msgstr "プロジェクト"
+
+msgid "Putney, London, England"
+msgstr "プットニー、ロンドン、イングランド"
+
+msgid "Robust platform construction combined with an elegant, wood-crafted exterior, seamlessly integrating into any space, indoors or out."
+msgstr "堅牢なプラットフォーム構造とエレガントな木製外装を組み合わせ、屋内・屋外を問わずあらゆる空間にシームレスに調和します。"
+
+msgid "Saint Albans, England"
+msgstr "セント・オールバンズ、イングランド"
+
+msgid "Terms and Conditions"
+msgstr "利用規約"
+
+msgid "Transform your room into a professional fitness sanctuary"
+msgstr "お部屋をプロフェッショナルなフィットネスの聖域へ"
+
+msgid "Uncompromised Performance"
+msgstr "パフォーマンスのために設計"
+
+msgid "VAT number: 490 5183 82"
+msgstr "VAT番号：490 5183 82"
+
+msgid "View more"
+msgstr "詳細を見る"
+
+msgid "WHAT WE OFFER"
+msgstr "サービス内容"
+
+msgid "We offer personalised projects tailored to your specific needs, ideas, or vision. Once you share your idea with us, we'll discuss all the details including materials, timelines, and pricing."
+msgstr "お客様のニーズ、アイデア、ビジョンに合わせたパーソナライズドプロジェクトをご提供します。アイデアを共有いただければ、素材、スケジュール、価格などすべての詳細をご相談いたします。"
+
+msgid "We're happy to offer international shipping for our customers as well as professional installation services to ensure your product is set up correctly, safely, and to the highest standard."
+msgstr "国際配送に加え、製品が正しく安全に、最高基準で設置されるようプロフェッショナルな設置サービスもご提供しています。"
+
+msgid "Where design meets wellness"
+msgstr "デザインとウェルネスが出会う場所"
+
+msgid "Worldwide shipping"
+msgstr "世界配送"
+
+msgid "info@floufitness.co.uk"
+msgstr "info@floufitness.co.uk"
+
+msgid "← Back to Projects"
+msgstr "← プロジェクトに戻る"
+
+msgid "← Home"
+msgstr "← ホーム"
+
+msgid "Legal"
+msgstr "法的情報"
+
+msgid "Termos e Condições"
+msgstr "利用規約"
+
+msgid "Política de Privacidade"
+msgstr "プライバシーポリシー"
+
+msgid "Política de Cookies"
+msgstr "Cookie ポリシー"
+
+msgid "Informação Legal e Titularidade do Site"
+msgstr "法的情報およびサイトの所有権"
+
+msgid "Denominação Social:"
+msgstr "商号："
+
+msgid "NIPC / NIF:"
+msgstr "NIPC / 税務番号："
+
+msgid "Sede:"
+msgstr "本店所在地："
+
+msgid "E-mail de contacto legal:"
+msgstr "法的連絡先メール："
+
+msgid "Marca:"
+msgstr "ブランド："

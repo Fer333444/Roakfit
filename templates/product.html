@@ -1,0 +1,258 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+    /* =========================================================
+       DISEÑO DE PRODUCTO PREMIUM (LUXURY E-COMMERCE)
+       ========================================================= */
+    .product-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 80px;
+        max-width: 1400px;
+        margin: 40px auto 100px;
+        padding: 0 5vw;
+        align-items: start;
+        font-family: 'Questrial', sans-serif;
+    }
+
+    /* --- COLUMNA IZQUIERDA: GALERÍA STICKY --- */
+    .product-gallery {
+        position: sticky;
+        top: 120px;
+    }
+
+    .back-btn {
+        display: inline-block;
+        margin-bottom: 25px;
+        color: #888;
+        text-decoration: none;
+        font-size: 11px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-family: 'Montserrat', sans-serif;
+        transition: color 0.3s;
+    }
+
+    .back-btn:hover { color: #111; }
+
+    .main-img {
+        width: 100%;
+        aspect-ratio: 4/5;
+        object-fit: cover;
+        border-radius: 4px;
+        margin-bottom: 20px;
+        background: #f4f4f4;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+    }
+
+    .thumbnails {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+    }
+
+    .thumbnails img {
+        width: 100%;
+        aspect-ratio: 4/3;
+        object-fit: cover;
+        cursor: pointer;
+        pointer-events: auto !important;
+        border-radius: 4px;
+        opacity: 0.5;
+        transition: all 0.3s ease;
+        background: #f4f4f4;
+    }
+
+    .thumbnails img:hover, .thumbnails img.active {
+        opacity: 1;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    /* --- COLUMNA DERECHA: INFORMACIÓN Y ACCIÓN --- */
+    .product-header {
+        margin-bottom: 40px;
+    }
+
+    .product-header h1 {
+        font-family: 'Questrial', sans-serif;
+        font-size: 42px;
+        font-weight: 300;
+        letter-spacing: 1px;
+        margin-bottom: 10px;
+        color: #111;
+    }
+
+    .product-price {
+        display: block;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 22px;
+        font-weight: 500;
+        color: #555;
+    }
+
+    .quote-action-wrapper {
+        margin-bottom: 50px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid #e5e5e5;
+    }
+
+    .btn-quote-full {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        background-color: #cc0000;
+        color: white !important;
+        padding: 20px 20px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-radius: 4px;
+        transition: background-color 0.3s, transform 0.2s;
+    }
+
+    .btn-quote-full:hover {
+        background-color: #a00000;
+        transform: translateY(-2px);
+    }
+
+    .quote-subtext {
+        font-size: 12px;
+        color: #888;
+        margin-top: 15px;
+        text-align: center;
+        letter-spacing: 0.5px;
+    }
+
+    /* --- SECCIONES DE ESPECIFICACIONES --- */
+    .spec-item {
+        border-bottom: 1px solid #e5e5e5;
+        padding: 25px 0;
+    }
+
+    .spec-item h3 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 15px;
+        color: #111;
+    }
+
+    .spec-item p, .spec-item ul {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #666;
+        margin: 0;
+    }
+
+    .spec-item ul {
+        padding-left: 20px;
+        margin-top: 12px;
+    }
+
+    .spec-item li {
+        margin-bottom: 8px;
+    }
+
+    .spec-item strong {
+        color: #333;
+        font-weight: 600;
+    }
+
+    @media (max-width: 992px) {
+        .product-container {
+            grid-template-columns: 1fr;
+            gap: 40px;
+        }
+        .product-gallery {
+            position: static;
+        }
+        .product-header h1 {
+            font-size: 32px;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+{% set main_media = get_media('gym_closet_abierto') %}
+{% set closed_media = get_media('gym_closet_cerrado') %}
+{% set train_media = get_media('entrenando') %}
+
+{% set url_main = url_for('static', filename=main_media.filename, v=main_media.version) if main_media.version else url_for('static', filename=main_media.filename) %}
+{% set url_closed = url_for('static', filename=closed_media.filename, v=closed_media.version) if closed_media.version else url_for('static', filename=closed_media.filename) %}
+{% set url_train = url_for('static', filename=train_media.filename, v=train_media.version) if train_media.version else url_for('static', filename=train_media.filename) %}
+
+<div class="product-container fade-section">
+    <div class="product-gallery">
+        <a href="{{ url_for('home') }}" class="back-btn">← {{ _('Back') }}</a>
+
+        <img id="main-product-image" src="{{ url_main }}" alt="Gym Closet" class="main-img">
+
+        <div class="thumbnails">
+            <img src="{{ url_main }}" alt="Gym Closet Open" class="thumb-img active" onclick="changeMainImage(this)">
+            <img src="{{ url_closed }}" alt="Gym Closet Closed" class="thumb-img" loading="lazy" onclick="changeMainImage(this)">
+            <img src="{{ url_train }}" alt="Training" class="thumb-img" loading="lazy" onclick="changeMainImage(this)">
+        </div>
+    </div>
+
+    <div class="product-details">
+        <div class="product-header">
+            <h1>{{ _('Gym Closet') }}</h1>
+            <span class="product-price">{{ precio_base | format_price }}</span>
+        </div>
+
+        <div class="quote-action-wrapper">
+            <a href="{{ url_for('contact') }}" class="btn-quote-full">{{ _('Solicitar Cotización') }}</a>
+            <p class="quote-subtext">{{ _('Nuestro equipo se pondrá en contacto para discutir opciones a medida.') }}</p>
+        </div>
+
+        <div class="product-specs">
+            <div class="spec-item">
+                <h3>{{ _('Dimensions') }}</h3>
+                <p><strong>{{ _('Folded:') }}</strong> 2600 mm width / 2200 mm height / 550 mm depth<br>
+                <strong>{{ _('Unfolded:') }}</strong> 2600 mm wide / 2600 mm length / 2200 mm height (closet only)</p>
+            </div>
+
+            <div class="spec-item">
+                <h3>{{ _('Attachments and features') }}</h3>
+                <p>{{ _('Gym Closet is designed to operate without wall fixations. However, to maximize stability:') }}</p>
+                <ul>
+                    <li>{{ _('Multi-layered impact-absorbing weightlifting platform') }}</li>
+                    <li>{{ _('Adjustable dual pulley cable system') }}</li>
+                    <li>{{ _('Electrical rope lifting mechanism') }}</li>
+                    <li>{{ _('Pull-up bar attachment') }}</li>
+                </ul>
+            </div>
+
+            <div class="spec-item">
+                <h3>{{ _('Taxes & Duties') }}</h3>
+                <p><strong>{{ _('UK Customers:') }}</strong> {{ _('UK VAT (20%) is included in the price.') }}<br>
+                <strong>{{ _('International Customers:') }}</strong> {{ _('VAT is not charged (-20% off the listed price), however import duties and local taxes may apply upon delivery.') }}</p>
+            </div>
+
+            <div class="spec-item" style="border-bottom: none;">
+                <h3>{{ _('International delivery') }}</h3>
+                <p>{{ _("We're happy to ship our product worldwide! Please note that international orders are subject to additional shipping and customs fees.") }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    function changeMainImage(element) {
+        document.getElementById('main-product-image').src = element.src;
+        let thumbs = document.querySelectorAll('.thumb-img');
+        thumbs.forEach(t => t.classList.remove('active'));
+        element.classList.add('active');
+    }
+</script>
+{% endblock %}

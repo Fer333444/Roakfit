@@ -1,0 +1,316 @@
+
+msgid ""
+msgstr ""
+"Project-Id-Version: Floufitness 1.0\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-06-08 13:51+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.18.0\n"
+
+#: templates/contact.html:341
+msgid "Name *"
+msgstr ""
+
+#: templates/contact.html:346
+msgid "Email *"
+msgstr ""
+
+#: templates/contact.html:351
+msgid "Phone *"
+msgstr ""
+
+#: templates/contact.html:363
+msgid "Country *"
+msgstr ""
+
+#: templates/contact.html:368
+msgid "Write a message *"
+msgstr ""
+
+#: templates/contact.html:373
+msgid "Supporting files"
+msgstr ""
+
+#: templates/contact.html:374
+msgid "+ Upload File"
+msgstr ""
+
+#: templates/contact.html:377
+msgid "Submit"
+msgstr ""
+
+#: templates/contact.html:378
+msgid "Prices >"
+msgstr ""
+
+#: templates/contact.html:384
+#, fuzzy
+msgid "Home <"
+msgstr "← Inicio"
+
+#: templates/index.html:264
+msgid "Where design meets wellness"
+msgstr "Donde el diseño se encuentra con el bienestar"
+
+#: templates/index.html:266 templates/partials/_header.html:5
+msgid "Gym Closet ∨"
+msgstr "Gym Closet ∨"
+
+#: templates/index.html:273
+msgid "Designed and crafted in England"
+msgstr "Diseñado y fabricado en Inglaterra"
+
+#: templates/index.html:275
+msgid "Engineered for"
+msgstr "Diseñado para"
+
+#: templates/index.html:275
+msgid "Uncompromised Performance"
+msgstr "un rendimiento sin concesiones"
+
+#: templates/index.html:276
+msgid ""
+"Robust platform construction combined with an elegant, wood-crafted "
+"exterior, seamlessly integrating into any space, indoors or out."
+msgstr ""
+"Construcción robusta de plataforma combinada con un exterior elegante de "
+"madera, integrándose a la perfección en cualquier espacio, interior o "
+"exterior."
+
+#: templates/index.html:291
+msgid "Dimensions (folded)"
+msgstr "Dimensiones (plegado)"
+
+#: templates/index.html:291
+msgid " - 2600 mm width / 2200 mm height / 550 mm depth"
+msgstr " - 2600 mm de ancho / 2200 mm de alto / 550 mm de profundidad"
+
+#: templates/index.html:292
+msgid "Dimensions (unfolded)"
+msgstr "Dimensiones (desplegado)"
+
+#: templates/index.html:292
+msgid " - 2600 mm wide / 2600 mm length / 2200 mm height"
+msgstr " - 2600 mm de ancho / 2600 mm de largo / 2200 mm de alto"
+
+#: templates/index.html:296
+msgid "High-quality natural wood"
+msgstr "Madera natural de alta calidad"
+
+#: templates/index.html:297
+msgid "Premium finishes"
+msgstr "Acabados premium"
+
+#: templates/index.html:298
+msgid "Integrated weightlifting platform..."
+msgstr "Plataforma de halterofilia integrada..."
+
+#: templates/index.html:299
+msgid "Equipment storage units..."
+msgstr "Unidades de almacenamiento de equipamiento..."
+
+#: templates/index.html:302
+msgid "Our projects"
+msgstr "Nuestros proyectos"
+
+#: templates/index.html:309
+msgid "WHAT WE OFFER"
+msgstr "LO QUE OFRECEMOS"
+
+#: templates/index.html:317
+msgid "Individualised projects"
+msgstr "Proyectos personalizados"
+
+#: templates/index.html:318
+msgid ""
+"We offer personalised projects tailored to your specific needs, ideas, or"
+" vision. Once you share your idea with us, we'll discuss all the details "
+"including materials, timelines, and pricing."
+msgstr ""
+"Ofrecemos proyectos personalizados adaptados a tus necesidades, ideas o "
+"visión. Una vez compartas tu idea con nosotros, hablaremos de todos los "
+"detalles, incluidos materiales, plazos y precios."
+
+#: templates/index.html:328
+msgid "Worldwide shipping"
+msgstr "Envío mundial"
+
+#: templates/index.html:329
+#, fuzzy
+msgid ""
+"We're happy to offer international shipping for our customers as well as "
+"a professional installation services to ensure your product is set up "
+"correctly, safely, and to the highest standard."
+msgstr ""
+"Nos complace ofrecer envío internacional a nuestros clientes, así como "
+"servicios profesionales de instalación para garantizar que tu producto se"
+" configure correctamente, de forma segura y con los más altos estándares."
+
+#: templates/index.html:337
+msgid "Design"
+msgstr "Diseño"
+
+#: templates/index.html:338
+msgid ""
+"Every project is different, and so are your design preferences. That's "
+"why we offer a flexible design process that takes into account both "
+"colour selection and the specific requirements of your installation "
+"space."
+msgstr ""
+"Cada proyecto es diferente, al igual que tus preferencias de diseño. Por "
+"eso ofrecemos un proceso de diseño flexible que tiene en cuenta la "
+"selección de colores y los requisitos específicos de tu espacio de "
+"instalación."
+
+#: templates/index.html:350
+msgid "Consulting"
+msgstr "Consultoría"
+
+#: templates/index.html:351
+msgid ""
+"Before placing an order, we highly recommend scheduling a consultation "
+"with our team. A short call can go a long way in ensuring the final "
+"result aligns perfectly with your expectations."
+msgstr ""
+"Antes de realizar un pedido, recomendamos encarecidamente programar una "
+"consulta con nuestro equipo. Una breve llamada puede marcar una gran "
+"diferencia para asegurar que el resultado final se alinee perfectamente "
+"con tus expectativas."
+
+#: templates/index.html:361
+msgid ""
+"If you're an interior designer or an individual with personalisation "
+"requests for your project, please contact us."
+msgstr ""
+"Si eres diseñador de interiores o una persona con solicitudes de "
+"personalización para tu proyecto, contáctanos."
+
+#: templates/index.html:363
+msgid "Pricing"
+msgstr "Precios"
+
+#: templates/index.html:364 templates/projects.html:299
+msgid "Contact us"
+msgstr "Contáctanos"
+
+#: templates/index.html:374
+msgid "4 Reviews"
+msgstr "4 Reseñas"
+
+#: templates/product.html:184
+msgid "Back"
+msgstr "Atrás"
+
+#: templates/product.html:195
+msgid "Gym Closet"
+msgstr "Gym Closet"
+
+#: templates/product.html:198
+msgid "Enquire now"
+msgstr "Consultar ahora"
+
+#: templates/project_detail.html:215
+msgid "Transform your room into a professional fitness sanctuary"
+msgstr "Transforma tu espacio en un santuario fitness profesional"
+
+#: templates/project_detail.html:230
+msgid "← Back to Projects"
+msgstr "← Volver a Proyectos"
+
+#: templates/projects.html:238
+msgid "Saint Albans, England"
+msgstr "Saint Albans, Inglaterra"
+
+#: templates/projects.html:239 templates/projects.html:252
+#: templates/projects.html:259 templates/projects.html:272
+msgid "View more"
+msgstr "Ver más"
+
+#: templates/projects.html:251
+msgid "Geneva, Switzerland"
+msgstr "Ginebra, Suiza"
+
+#: templates/projects.html:258
+msgid "Putney, London, England"
+msgstr "Putney, Londres, Inglaterra"
+
+#: templates/projects.html:271
+msgid "Marylebone, London, England"
+msgstr "Marylebone, Londres, Inglaterra"
+
+#: templates/projects.html:300
+msgid "← Home"
+msgstr "← Inicio"
+
+#: templates/partials/_footer.html:3
+msgid "Privacy Policy"
+msgstr "Política de privacidad"
+
+msgid "Legal"
+msgstr "Legal"
+
+msgid "Termos e Condições"
+msgstr "Términos y Condiciones"
+
+msgid "Política de Privacidade"
+msgstr "Política de Privacidad"
+
+msgid "Política de Cookies"
+msgstr "Política de Cookies"
+
+msgid "Informação Legal e Titularidade do Site"
+msgstr "Información Legal y Titularidad del Sitio"
+
+msgid "Denominação Social:"
+msgstr "Denominación Social:"
+
+msgid "NIPC / NIF:"
+msgstr "NIPC / NIF:"
+
+msgid "Sede:"
+msgstr "Sede:"
+
+msgid "E-mail de contacto legal:"
+msgstr "Email de contacto legal:"
+
+msgid "Marca:"
+msgstr "Marca:"
+
+#: templates/partials/_footer.html:4
+msgid "Terms and Conditions"
+msgstr "Términos y condiciones"
+
+#: templates/partials/_footer.html:24
+msgid "Floufitness Limited"
+msgstr "Floufitness Limited"
+
+#: templates/partials/_footer.html:25
+msgid "Company registration number: 16000074"
+msgstr "Número de registro de la empresa: 16000074"
+
+#: templates/partials/_footer.html:27
+msgid "VAT number: 490 5183 82"
+msgstr "Número de IVA: 490 5183 82"
+
+#: templates/partials/_header.html:6
+msgid "Projects"
+msgstr "Proyectos"
+
+#: templates/partials/_header.html:7
+msgid "Contact Us"
+msgstr "Contáctanos"
+
+#: templates/partials/_header.html:9
+msgid "Language"
+msgstr "Idioma"
+
+#~ msgid "info@floufitness.co.uk"
+#~ msgstr "info@floufitness.co.uk"
+

@@ -1,0 +1,97 @@
+<div class="cart-overlay" id="cart-overlay"></div>
+
+<div class="cart-drawer" id="cart-drawer" aria-label="Cart" role="dialog">
+
+    <!-- CABECERA -->
+    <div class="cart-drawer-header">
+        <h2 class="cart-drawer-title">{{ _('Your Selection') }}</h2>
+        <button type="button" class="cart-close-btn" id="cart-close" aria-label="{{ _('Close cart') }}">&times;</button>
+    </div>
+
+    <!-- SCROLL INTERNO: todo lo que no es footer -->
+    <div class="cart-scrollable">
+
+        <!-- PRODUCTOS AÑADIDOS AL CARRITO -->
+        <div class="cart-items-list" id="cart-items-list">
+            <div class="cart-item" data-product="Gym Closet" data-price="17500.00">
+                <div class="cart-item-info">
+                    <p class="cart-item-name">Gym Closet</p>
+                    <p class="cart-item-price" id="gym-closet-price">—</p>
+                </div>
+                <span class="cart-item-qty">×1</span>
+            </div>
+        </div>
+
+        <!-- UPSELL / ACCESORIOS (scroll interno) -->
+        <div class="cart-upsell-wrapper">
+            <h3 class="upsell-section-title">{{ _('Complete Your Gym') }}</h3>
+
+            <div class="upsell-scroll-area">
+
+                <!-- Mancuernas 5 kg – 30 kg -->
+                {% set dumbbell_weights = [5, 10, 15, 20, 25, 30] %}
+                {% for w in dumbbell_weights %}
+                <div class="upsell-item">
+                    <img src="https://images.unsplash.com/photo-1638804849289-e8d350917032?auto=format&fit=crop&w=150&q=80"
+                         alt="Dumbbells {{ w }}kg" class="upsell-img" loading="lazy">
+                    <div class="upsell-info">
+                        <p class="upsell-name">Dumbbells {{ w }} kg</p>
+                        <p class="upsell-price">€2.99</p>
+                    </div>
+                    <button class="add-upsell-btn" data-product="Dumbbells {{ w }}kg" data-price="2.99"
+                            type="button" aria-label="{{ _('Add') }} Dumbbells {{ w }}kg">+</button>
+                </div>
+                {% endfor %}
+
+                <!-- Barra Olímpica Recta -->
+                <div class="upsell-item">
+                    <img src="https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=150&q=80"
+                         alt="Olympic Bar" class="upsell-img" loading="lazy">
+                    <div class="upsell-info">
+                        <p class="upsell-name">{{ _('Olympic Bar') }}</p>
+                        <p class="upsell-price">€10.00</p>
+                    </div>
+                    <button class="add-upsell-btn" data-product="Olympic Bar" data-price="10.00"
+                            type="button" aria-label="{{ _('Add Olympic Bar') }}">+</button>
+                </div>
+
+                <!-- Barra Z -->
+                <div class="upsell-item">
+                    <img src="https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=150&q=80"
+                         alt="EZ Curl Bar" class="upsell-img" loading="lazy">
+                    <div class="upsell-info">
+                        <p class="upsell-name">{{ _('EZ Curl Bar') }}</p>
+                        <p class="upsell-price">€10.00</p>
+                    </div>
+                    <button class="add-upsell-btn" data-product="EZ Curl Bar" data-price="10.00"
+                            type="button" aria-label="{{ _('Add EZ Curl Bar') }}">+</button>
+                </div>
+
+                <!-- Discos -->
+                <div class="upsell-item">
+                    <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=150&q=80"
+                         alt="Weight Plates Set" class="upsell-img" loading="lazy">
+                    <div class="upsell-info">
+                        <p class="upsell-name">{{ _('Weight Plates (Set)') }}</p>
+                        <p class="upsell-price">€10.00</p>
+                    </div>
+                    <button class="add-upsell-btn" data-product="Weight Plates Set" data-price="10.00"
+                            type="button" aria-label="{{ _('Add Weight Plates') }}">+</button>
+                </div>
+
+            </div><!-- /.upsell-scroll-area -->
+        </div><!-- /.cart-upsell-wrapper -->
+
+    </div><!-- /.cart-scrollable -->
+
+    <!-- FOOTER FIJO: Total + CTA (siempre visible) -->
+    <div class="cart-footer">
+        <div class="cart-total-row">
+            <span class="cart-total-label">{{ _('Total') }}</span>
+            <span class="cart-total-value" id="cart-total-value">—</span>
+        </div>
+        <a href="{{ url_for('contact') }}" class="btn-cart-checkout">{{ _('Request a Quote') }}</a>
+        <p class="cart-footer-note">{{ _('Our team will contact you to discuss bespoke options.') }}</p>
+    </div>
+
+</div>

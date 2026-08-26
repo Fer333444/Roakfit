@@ -1,0 +1,215 @@
+﻿{% extends 'base.html' %}
+
+{% block title %}{{ _('Privacy Policy') }} | ROAKFIT{% endblock %}
+
+{% block extra_css %}
+<style>
+    .legal-page {
+        background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+        min-height: 0;
+        padding: 40px 5vw 80px;
+        color: #cccccc;
+        font-family: 'Montserrat', sans-serif;
+        opacity: 1 !important;
+        transform: none !important;
+        visibility: visible !important;
+    }
+
+    .legal-container {
+        max-width: 860px;
+        margin: 0 auto;
+    }
+
+    .legal-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #cc0000;
+        margin-bottom: 16px;
+    }
+
+    .legal-page h1 {
+        font-family: 'Questrial', sans-serif;
+        font-size: 42px;
+        font-weight: 400;
+        color: #ffffff;
+        letter-spacing: 1px;
+        margin: 0 0 12px;
+    }
+
+    .legal-updated {
+        font-size: 12px;
+        color: #777;
+        margin-bottom: 40px;
+        letter-spacing: 0.5px;
+    }
+
+    .legal-entity-box {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-left: 3px solid #cc0000;
+        padding: 22px 26px;
+        margin-bottom: 50px;
+        border-radius: 4px;
+        font-size: 14px;
+        line-height: 1.7;
+        color: #ffffff;
+        opacity: 0.95;
+    }
+
+    .legal-entity-box strong {
+        font-weight: 700;
+    }
+
+    .legal-page h2 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #ffffff;
+        margin: 42px 0 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .legal-page p {
+        font-size: 14px;
+        line-height: 1.85;
+        color: #aaaaaa;
+        margin: 0 0 16px;
+    }
+
+    .legal-page ul {
+        margin: 0 0 20px;
+        padding-left: 22px;
+    }
+
+    .legal-page li {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #aaaaaa;
+        margin-bottom: 8px;
+    }
+
+    .legal-page a {
+        color: #ffffff;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .legal-page a:hover {
+        color: #cc0000;
+    }
+
+    @media (max-width: 768px) {
+        .legal-page { padding: 28px 5vw 60px; }
+        .legal-page h1 { font-size: 28px; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="legal-page">
+    <div class="legal-container">
+        <div class="legal-label">{{ _('Legal') }}</div>
+        <h1>{{ _('Privacy Policy') }}</h1>
+        <p class="legal-updated">{{ _('Last updated:') }} August 2026</p>
+
+        <div class="legal-entity-box">
+            <strong>ROAKFIT</strong> é uma marca operada por <strong>VONTADE FAVORITA - LDA</strong> | NIPC: 519346327 | Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal.<br>
+            Contacto: <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a>
+        </div>
+
+        <h2>{{ _('Política de Privacidade e Proteção de Dados') }}</h2>
+        <p>{{ _('A entidade responsável pelo tratamento dos dados pessoais recolhidos neste website é a VONTADE FAVORITA - LDA, com NIPC 519346327 e sede na Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal.') }}</p>
+        <p>{{ _('Para qualquer questão relacionada com a privacidade dos seus dados ou exercício dos direitos de acesso, retificação ou eliminação (RGPD), contacte-nos através do e-mail:') }} <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a>.</p>
+
+        <h2>{{ _('Informação Legal e Titularidade do Site') }}</h2>
+        <ul>
+            <li><strong>{{ _('Denominação Social:') }}</strong> VONTADE FAVORITA - LDA</li>
+            <li><strong>{{ _('NIPC / NIF:') }}</strong> 519346327</li>
+            <li><strong>{{ _('Sede:') }}</strong> Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal</li>
+            <li><strong>{{ _('E-mail de contacto legal:') }}</strong> <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a></li>
+            <li><strong>{{ _('Marca:') }}</strong> ROAKFIT</li>
+        </ul>
+
+        <h2>1. {{ _('Who we are') }}</h2>
+        <p>{{ _('This Privacy Policy explains how ROAKFIT (a brand operated by VONTADE FAVORITA - LDA) collects, uses, stores and protects your personal data when you visit our website, request a quotation, place an order or contact our team. We process personal data in accordance with the General Data Protection Regulation (EU) 2016/679 (“GDPR”) and applicable Portuguese and European consumer law.') }}</p>
+
+        <h2>2. {{ _('Data controller') }}</h2>
+        <p>{{ _('The data controller is:') }}</p>
+        <ul>
+            <li><strong>VONTADE FAVORITA - LDA</strong></li>
+            <li>NIPC: 519346327</li>
+            <li>Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal</li>
+            <li>{{ _('Email:') }} <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a></li>
+        </ul>
+
+        <h2>3. {{ _('What data we collect') }}</h2>
+        <p>{{ _('Depending on how you interact with us, we may collect:') }}</p>
+        <ul>
+            <li>{{ _('Identity and contact details: name, email address, phone number, company name and delivery address.') }}</li>
+            <li>{{ _('Commercial information: quotation requests, product preferences, order history and communication with our team.') }}</li>
+            <li>{{ _('Technical data: IP address, browser type, device information, approximate location derived from IP, and pages visited.') }}</li>
+            <li>{{ _('Payment-related data: processed securely by our payment providers (e.g. Stripe). We do not store full card details on our servers.') }}</li>
+        </ul>
+
+        <h2>4. {{ _('How we use your data') }}</h2>
+        <p>{{ _('We use personal data to:') }}</p>
+        <ul>
+            <li>{{ _('Respond to quotation and contact requests.') }}</li>
+            <li>{{ _('Process, fulfil and deliver orders of gym machines and accessories.') }}</li>
+            <li>{{ _('Provide customer support, warranty service and after-sales assistance.') }}</li>
+            <li>{{ _('Improve our website, products and user experience.') }}</li>
+            <li>{{ _('Send commercial communications only where you have consented or where permitted by law.') }}</li>
+            <li>{{ _('Comply with legal, tax and accounting obligations.') }}</li>
+        </ul>
+
+        <h2>5. {{ _('Legal bases (GDPR)') }}</h2>
+        <ul>
+            <li>{{ _('Performance of a contract (Art. 6(1)(b)) — for orders, quotations and delivery.') }}</li>
+            <li>{{ _('Legitimate interests (Art. 6(1)(f)) — for website security, analytics and improving our services.') }}</li>
+            <li>{{ _('Consent (Art. 6(1)(a)) — for newsletters and non-essential cookies, where required.') }}</li>
+            <li>{{ _('Legal obligation (Art. 6(1)(c)) — for invoicing, tax and regulatory compliance.') }}</li>
+        </ul>
+
+        <h2>6. {{ _('Sharing of data') }}</h2>
+        <p>{{ _('We may share data with trusted processors who help us operate the business, including hosting providers, payment processors (such as Stripe), logistics/shipping partners, installation partners and professional advisers. These parties act under contractual obligations and only process data as instructed. We do not sell your personal data.') }}</p>
+
+        <h2>7. {{ _('International transfers') }}</h2>
+        <p>{{ _('Where data is transferred outside the European Economic Area, we ensure appropriate safeguards are in place (such as Standard Contractual Clauses or an adequacy decision), as required by GDPR.') }}</p>
+
+        <h2>8. {{ _('Retention') }}</h2>
+        <p>{{ _('We retain personal data only for as long as necessary for the purposes described above, including legal retention periods for commercial and tax records. When data is no longer required, it is securely deleted or anonymised.') }}</p>
+
+        <h2>9. {{ _('Your rights') }}</h2>
+        <p>{{ _('Under GDPR you may request:') }}</p>
+        <ul>
+            <li>{{ _('Access to your personal data') }}</li>
+            <li>{{ _('Rectification of inaccurate data') }}</li>
+            <li>{{ _('Erasure (“right to be forgotten”), where applicable') }}</li>
+            <li>{{ _('Restriction of processing') }}</li>
+            <li>{{ _('Data portability') }}</li>
+            <li>{{ _('Objection to processing based on legitimate interests') }}</li>
+            <li>{{ _('Withdrawal of consent at any time') }}</li>
+        </ul>
+        <p>{{ _('To exercise these rights, contact us at') }} <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a>. {{ _('You also have the right to lodge a complaint with the Portuguese data protection authority (CNPD) or your local supervisory authority.') }}</p>
+
+        <h2>10. {{ _('Cookies') }}</h2>
+        <p>{{ _('Our website may use essential cookies required for site functionality and, where consented, analytics or preference cookies. You can manage cookie preferences through your browser settings. Non-essential cookies are only used with your consent where required by law.') }}</p>
+
+        <h2>11. {{ _('Security') }}</h2>
+        <p>{{ _('We apply appropriate technical and organisational measures to protect personal data against unauthorised access, loss, alteration or disclosure. No online transmission is completely secure; please contact us immediately if you suspect a security issue.') }}</p>
+
+        <h2>12. {{ _('Contact') }}</h2>
+        <p>{{ _('For any privacy-related questions:') }}</p>
+        <ul>
+            <li><strong>VONTADE FAVORITA - LDA</strong> | NIPC: 519346327 | Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal</li>
+            <li>{{ _('Email:') }} <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a></li>
+        </ul>
+        <p><strong>ROAKFIT</strong> é uma marca operada por <strong>VONTADE FAVORITA - LDA</strong> | NIPC: 519346327 | Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal. Contacto: <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a></p>
+    </div>
+</section>
+{% endblock %}

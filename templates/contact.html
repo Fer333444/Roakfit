@@ -1,0 +1,309 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+    .contact-container {
+        padding: 60px 5vw 80px;
+        max-width: 1400px;
+        margin: 0 auto;
+    }
+
+    .contact-layout {
+        display: flex;
+        gap: 50px;
+        align-items: stretch;
+    }
+
+    .contact-image {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .contact-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+    }
+
+    .contact-form-wrapper {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .contact-support-box {
+        margin-bottom: 28px;
+        padding: 20px 22px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        border-left: 3px solid #cc0000;
+        background: #fafafa;
+        border-radius: 4px;
+    }
+
+    .contact-support-box h2 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #111;
+        margin: 0 0 14px;
+    }
+
+    .contact-support-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 10px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #555;
+    }
+
+    .contact-support-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .contact-support-item i {
+        color: #cc0000;
+        margin-top: 2px;
+        width: 16px;
+        text-align: center;
+    }
+
+    .contact-support-item a {
+        color: #111;
+        text-decoration: none;
+        font-weight: 600;
+        pointer-events: auto !important;
+    }
+
+    .contact-support-item a:hover {
+        color: #cc0000;
+    }
+
+    .contact-form {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .form-group label {
+        font-family: var(--font-titles);
+        font-size: 13px;
+        color: var(--text-primary);
+    }
+
+    .form-group input,
+    .form-group textarea {
+        background: #f8f8f8;
+        border: 1px solid rgba(0, 0, 0, 0.12);
+        border-radius: 6px;
+        padding: 12px 14px;
+        color: var(--text-primary);
+        font-family: var(--font-text);
+        font-size: 14px;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: var(--accent-oak);
+    }
+
+    .form-group textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    .phone-input-wrapper {
+        position: relative;
+    }
+
+    .phone-input-wrapper .globe-icon {
+        position: absolute;
+        left: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 18px;
+        height: 18px;
+        stroke: var(--text-secondary);
+    }
+
+    .phone-input-wrapper input {
+        padding-left: 40px;
+        width: 100%;
+    }
+
+    .upload-section {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        color: var(--text-secondary);
+        font-size: 13px;
+    }
+
+    .upload-btn {
+        background: transparent;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        color: var(--text-primary);
+        padding: 10px 18px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-family: var(--font-text);
+    }
+
+    .upload-btn:hover {
+        border-color: var(--accent-oak);
+        color: var(--accent-oak);
+    }
+
+    .btn-submit {
+        background: var(--accent-oak);
+        color: #ffffff;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 6px;
+        font-family: var(--font-titles);
+        font-size: 14px;
+        cursor: pointer;
+        width: fit-content;
+        transition: opacity 0.3s;
+    }
+
+    .btn-submit:hover {
+        opacity: 0.9;
+    }
+
+    .btn-prices {
+        display: inline-block;
+        margin-top: 8px;
+        color: var(--accent-oak);
+        text-decoration: none;
+        font-size: 13px;
+    }
+
+    .home-link-wrapper {
+        margin-top: 40px;
+        text-align: center;
+    }
+
+    .btn-home {
+        display: inline-block;
+        padding: 12px 40px;
+        border: 1px solid rgba(0, 0, 0, 0.15);
+        color: var(--text-primary);
+        text-decoration: none;
+        border-radius: 6px;
+        font-family: var(--font-titles);
+    }
+
+    .btn-home:hover {
+        border-color: var(--accent-oak);
+        color: var(--accent-oak);
+    }
+
+    @media (max-width: 768px) {
+        .contact-layout {
+            flex-direction: column;
+        }
+
+        .contact-image {
+            min-height: 240px;
+        }
+
+        .btn-submit,
+        .btn-home {
+            width: 100%;
+            text-align: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="contact-container">
+    <div class="contact-layout">
+        <div class="contact-image">
+            <img src="{{ url_for('static', filename='sala_estar.jpg') }}" alt="Living room">
+        </div>
+
+        <div class="contact-form-wrapper">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                <div class="flash-message flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+            {% endwith %}
+
+            <div class="contact-support-box">
+                <h2>{{ _('Support') }}</h2>
+                <div class="contact-support-item">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                    <span>{{ _('Email:') }} <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a></span>
+                </div>
+                <div class="contact-support-item">
+                    <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                    <span>{{ _('Location:') }} Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal</span>
+                </div>
+            </div>
+
+            <form class="contact-form" action="{{ url_for('contact') }}" method="post">
+                <div class="form-group">
+                    <label for="name">{{ _('Name *') }}</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">{{ _('Email *') }}</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">{{ _('Phone *') }}</label>
+                    <div class="phone-input-wrapper">
+                        <svg class="globe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="2" y1="12" x2="22" y2="12"></line>
+                            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                        </svg>
+                        <input type="tel" id="phone" name="phone" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="country">{{ _('Country *') }}</label>
+                    <input type="text" id="country" name="country" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">{{ _('Write a message *') }}</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+
+                <div class="upload-section">
+                    <span>{{ _('Supporting files') }}</span>
+                    <button type="button" class="upload-btn">{{ _('+ Upload File') }}</button>
+                </div>
+
+                <button type="submit" class="btn-submit">{{ _('Submit') }}</button>
+                <a href="{{ url_for('product') }}" class="btn-prices">{{ _('Prices >') }}</a>
+            </form>
+        </div>
+    </div>
+
+    <div class="home-link-wrapper">
+        <a href="{{ url_for('home') }}" class="btn-home">{{ _('Home <') }}</a>
+    </div>
+</div>
+{% endblock %}

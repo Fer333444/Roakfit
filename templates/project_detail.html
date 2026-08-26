@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% from '_media.html' import render_media with context %}
+
+{% block content %}
+<div class="gallery-container">
+    <div class="gallery-item gallery-hero fade-section">
+        {{ render_media(project_id + '_1', project_name, hero=True) }}
+        <div class="gallery-overlay">
+            <p class="overlay-tagline">{{ _('Transform your room into a professional fitness sanctuary') }}</p>
+            <h1>{{ project_name }}</h1>
+        </div>
+    </div>
+    <div class="gallery-item fade-section">
+        {{ render_media(project_id + '_2', project_name ~ ' gallery 2') }}
+    </div>
+    <div class="gallery-item fade-section">
+        {{ render_media(project_id + '_3', project_name ~ ' gallery 3') }}
+    </div>
+</div>
+<div class="back-link-wrapper">
+    <a href="{{ url_for('projects') }}" class="btn-outline">{{ _('← Back to Projects') }}</a>
+</div>
+{% endblock %}

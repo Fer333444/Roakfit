@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Floufitness 1.0\n"
+"Language: zh\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid " - 2600 mm wide / 2600 mm length / 2200 mm height"
+msgstr " - 宽 2600 毫米 / 长 2600 毫米 / 高 2200 毫米"
+
+msgid " - 2600 mm width / 2200 mm height / 550 mm depth"
+msgstr " - 宽 2600 毫米 / 高 2200 毫米 / 深 550 毫米"
+
+msgid "4 Reviews"
+msgstr "4 条评价"
+
+msgid "Back"
+msgstr "返回"
+
+msgid "Before placing an order, we highly recommend scheduling a consultation with our team. A short call can go a long way in ensuring the final result aligns perfectly with your expectations."
+msgstr "下单前，我们强烈建议与团队预约咨询。一次简短的沟通，有助于确保最终成果完美契合您的期望。"
+
+msgid "Company registration number: 16000074"
+msgstr "公司注册号：16000074"
+
+msgid "Consulting"
+msgstr "咨询"
+
+msgid "Contact Us"
+msgstr "联系我们"
+
+msgid "Contact us"
+msgstr "联系我们"
+
+msgid "Design"
+msgstr "设计"
+
+msgid "Designed and crafted in England"
+msgstr "于英格兰设计与精工打造"
+
+msgid "Dimensions (folded)"
+msgstr "尺寸（折叠）"
+
+msgid "Dimensions (unfolded)"
+msgstr "尺寸（展开）"
+
+msgid "Engineered for"
+msgstr "为卓越而生"
+
+msgid "Enquire now"
+msgstr "立即咨询"
+
+msgid "Equipment storage units..."
+msgstr "器材储物单元..."
+
+msgid "Every project is different, and so are your design preferences. That's why we offer a flexible design process that takes into account both colour selection and the specific requirements of your installation space."
+msgstr "每个项目都独一无二，您的设计偏好亦然。因此我们提供灵活的设计流程，兼顾色彩选择与您安装空间的具体要求。"
+
+msgid "Floufitness Limited"
+msgstr "Floufitness Limited"
+
+msgid "Geneva, Switzerland"
+msgstr "日内瓦，瑞士"
+
+msgid "Gym Closet"
+msgstr "Gym Closet"
+
+msgid "Gym Closet ∨"
+msgstr "Gym Closet ∨"
+
+msgid "High-quality natural wood"
+msgstr "高品质天然木材"
+
+msgid "If you're an interior designer or an individual with personalisation requests for your project, please contact us."
+msgstr "如果您是室内设计师，或有项目个性化需求，欢迎与我们联系。"
+
+msgid "Individualised projects"
+msgstr "个性化项目"
+
+msgid "Integrated weightlifting platform..."
+msgstr "集成举重平台..."
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Marylebone, London, England"
+msgstr "伦敦马里波恩，英格兰"
+
+msgid "Our projects"
+msgstr "我们的项目"
+
+msgid "Premium finishes"
+msgstr "高级饰面"
+
+msgid "Pricing"
+msgstr "价格"
+
+msgid "Privacy Policy"
+msgstr "隐私政策"
+
+msgid "Projects"
+msgstr "项目"
+
+msgid "Putney, London, England"
+msgstr "伦敦普特尼，英格兰"
+
+msgid "Robust platform construction combined with an elegant, wood-crafted exterior, seamlessly integrating into any space, indoors or out."
+msgstr "坚固的平台结构搭配优雅的木质外观，无缝融入任何室内或室外空间。"
+
+msgid "Saint Albans, England"
+msgstr "圣奥尔本斯，英格兰"
+
+msgid "Terms and Conditions"
+msgstr "条款与条件"
+
+msgid "Transform your room into a professional fitness sanctuary"
+msgstr "将您的空间打造成专业健身圣殿"
+
+msgid "Uncompromised Performance"
+msgstr "毫不妥协的性能"
+
+msgid "VAT number: 490 5183 82"
+msgstr "增值税号：490 5183 82"
+
+msgid "View more"
+msgstr "查看更多"
+
+msgid "WHAT WE OFFER"
+msgstr "我们的服务"
+
+msgid "We offer personalised projects tailored to your specific needs, ideas, or vision. Once you share your idea with us, we'll discuss all the details including materials, timelines, and pricing."
+msgstr "我们提供量身定制的个性化项目，满足您的具体需求、创意或愿景。分享您的想法后，我们将讨论材料、时间线和价格等所有细节。"
+
+msgid "We're happy to offer international shipping for our customers as well as professional installation services to ensure your product is set up correctly, safely, and to the highest standard."
+msgstr "我们很高兴为客户提供国际配送服务，并提供专业安装服务，确保产品正确、安全地安装，并达到最高标准。"
+
+msgid "Where design meets wellness"
+msgstr "设计与 wellness 的完美融合"
+
+msgid "Worldwide shipping"
+msgstr "全球配送"
+
+msgid "info@floufitness.co.uk"
+msgstr "info@floufitness.co.uk"
+
+msgid "← Back to Projects"
+msgstr "← 返回项目"
+
+msgid "← Home"
+msgstr "← 首页"
+
+msgid "Legal"
+msgstr "法律信息"
+
+msgid "Termos e Condições"
+msgstr "条款和条件"
+
+msgid "Política de Privacidade"
+msgstr "隐私政策"
+
+msgid "Política de Cookies"
+msgstr "Cookie 政策"
+
+msgid "Informação Legal e Titularidade do Site"
+msgstr "法律信息与网站所有权"
+
+msgid "Denominação Social:"
+msgstr "公司名称："
+
+msgid "NIPC / NIF:"
+msgstr "NIPC / 税号："
+
+msgid "Sede:"
+msgstr "注册地址："
+
+msgid "E-mail de contacto legal:"
+msgstr "法律联系邮箱："
+
+msgid "Marca:"
+msgstr "品牌："

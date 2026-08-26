@@ -1,0 +1,231 @@
+/* Dark theme overrides for inner pages */
+.product-container,
+.projects-container,
+.gallery-container {
+    padding-top: 40px;
+    color: var(--text-primary);
+}
+
+.product-container {
+    display: flex;
+    gap: 50px;
+    padding: 40px 5vw 80px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.back-btn {
+    color: var(--text-secondary);
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.back-btn:hover {
+    color: var(--accent-oak);
+}
+
+.product-gallery img,
+.project-img img,
+.project-img video,
+.gallery-item img,
+.gallery-item video {
+    box-shadow: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+.product-details h1,
+.project-text h3 {
+    color: var(--text-highlight);
+}
+
+.product-price {
+    display: block;
+    font-size: 20px;
+    color: var(--text-secondary);
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.product-details p,
+.detail-section p {
+    color: var(--text-secondary);
+}
+
+.enquire-btn {
+    display: inline-block;
+    background: var(--accent-oak);
+    color: var(--text-highlight);
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: var(--font-titles);
+}
+
+.projects-container {
+    padding: 40px 5vw 80px;
+}
+
+.project-row {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 60px;
+}
+
+.project-row:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.project-img,
+.img-card,
+.gallery-item {
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.project-img img,
+.project-img video,
+.img-card img,
+.img-card video,
+.gallery-item img,
+.gallery-item video {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    display: block;
+    width: 100%;
+}
+
+.project-img:hover img,
+.project-img:hover video,
+.img-card:hover img,
+.img-card:hover video,
+.gallery-item:hover img,
+.gallery-item:hover video {
+    transform: scale(1.05);
+}
+
+.view-btn {
+    color: var(--accent-oak);
+    text-decoration: none;
+    border: 1px solid var(--accent-oak);
+    padding: 8px 20px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-top: 12px;
+}
+
+.gallery-container {
+    padding: 40px 0 80px;
+}
+
+.gallery-item {
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.gallery-overlay {
+    position: absolute;
+    bottom: 40px;
+    left: 40px;
+    color: var(--text-highlight);
+}
+
+.gallery-overlay h1 {
+    font-size: 36px;
+}
+
+.overlay-tagline {
+    color: var(--accent-oak);
+    margin-bottom: 10px;
+}
+
+.btn-outline {
+    display: inline-block;
+    border: 1px solid var(--text-primary);
+    color: var(--text-primary);
+    padding: 12px 32px;
+    text-decoration: none;
+    border-radius: 6px;
+    margin: 40px auto;
+    text-align: center;
+}
+
+.back-link-wrapper {
+    text-align: center;
+    padding-bottom: 60px;
+}
+
+.double-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.img-card {
+    position: relative;
+}
+
+.img-label {
+    margin-top: 12px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.bottom-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 40px;
+}
+
+.product-gallery .main-img {
+    width: 100%;
+    max-width: 100%;
+}
+
+.thumbnails {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.thumbnails img {
+    width: 80px;
+    height: 60px;
+    object-fit: cover;
+}
+
+.detail-section {
+    margin-top: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.detail-section h3 {
+    color: var(--text-highlight);
+    margin-bottom: 12px;
+}
+
+.detail-section ul {
+    padding-left: 20px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+    .product-container,
+    .project-row {
+        flex-direction: column;
+    }
+
+    .project-row:nth-child(even) {
+        flex-direction: column;
+    }
+
+    .double-grid {
+        grid-template-columns: 1fr;
+    }
+}

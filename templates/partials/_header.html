@@ -1,0 +1,66 @@
+<header class="header-symmetrical-clean-light site-header">
+    <div class="header-left-col">
+        <a href="/" style="display: block; cursor: pointer; text-decoration: none; z-index: 101; position: relative; pointer-events: auto;">
+            <div id="logo-3d-container" class="logo-r-png" style="width: 150px; height: 80px; min-width: 150px; min-height: 80px; position: relative; z-index: 100; overflow: visible; display: flex; justify-content: center; align-items: center; transform-origin: center center !important;"></div>
+        </a>
+    </div>
+
+    <div class="header-center-col">
+        <a href="/" style="text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; pointer-events: auto;">
+            <img src="{{ url_for('static', filename='titulo.png') }}" alt="ROAKFIT Title" class="title-roakfit-centered">
+        </a>
+    </div>
+
+    <div class="header-right-col">
+        <button type="button" class="staggered-menu-btn" id="menu-toggle" aria-label="{{ _('Open menu') }}">
+            <span class="stag-line line-1"></span>
+            <span class="stag-line line-2"></span>
+            <span class="stag-line line-3"></span>
+        </button>
+    </div>
+</header>
+
+<div class="drawer-overlay" id="drawer-overlay"></div>
+<div class="universal-drawer" id="side-drawer">
+    <button type="button" class="close-drawer-btn" id="menu-close" aria-label="{{ _('Close menu') }}">&times;</button>
+    <nav class="drawer-nav-links">
+        <a href="{{ url_for('product') }}">{{ _('Gym Closet ∨') }}</a>
+        <a href="{{ url_for('accessories') }}">{{ _('Weights & Accessories') }}</a>
+        <a href="{{ url_for('projects') }}">{{ _('Projects') }}</a>
+        <a href="{{ url_for('contact') }}">{{ _('Contact Us') }}</a>
+    </nav>
+
+    <div class="drawer-region-section" style="margin-top: auto; padding: 30px 20px; border-top: 1px solid #222;">
+        <p style="color: #666; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; font-weight: 700;">Seleccionar Región</p>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            <a href="#" onclick="cambiarRegion('EU'); return false;" style="text-decoration: none; display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; border-radius: 8px; transition: 0.3s; pointer-events: auto; {% if current_region == 'EU' %} background: #ff0000; color: #fff; {% else %} background: #111; color: #888; border: 1px solid #222; {% endif %}">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span style="font-size: 20px;">🇪🇺</span>
+                    <span style="font-weight: 500; font-size: 14px;">Europa (EUR €)</span>
+                </div>
+                {% if current_region == 'EU' %}
+                    <i class="fa-solid fa-check" style="font-size: 12px;"></i>
+                {% endif %}
+            </a>
+
+            <a href="#" onclick="cambiarRegion('UK'); return false;" style="text-decoration: none; display: flex; align-items: center; justify-content: space-between; padding: 12px 15px; border-radius: 8px; transition: 0.3s; pointer-events: auto; {% if current_region == 'UK' %} background: #ff0000; color: #fff; {% else %} background: #111; color: #888; border: 1px solid #222; {% endif %}">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <span style="font-size: 20px;">🇬🇧</span>
+                    <span style="font-weight: 500; font-size: 14px;">United Kingdom (GBP £)</span>
+                </div>
+                {% if current_region == 'UK' %}
+                    <i class="fa-solid fa-check" style="font-size: 12px;"></i>
+                {% endif %}
+            </a>
+        </div>
+    </div>
+
+    <div class="drawer-lang-switcher">
+        <select id="language-switcher" aria-label="{{ _('Language') }}" onchange="if(this.value) window.location.href='/set_language/' + this.value">
+            {% for code, label in locale_choices %}
+            <option value="{{ code }}" {% if current_locale == code %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</div>

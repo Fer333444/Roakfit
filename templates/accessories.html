@@ -1,0 +1,242 @@
+{% extends 'base.html' %}
+
+{% block extra_css %}
+<style>
+    /* =========================================================
+       PÁGINA DE ACCESORIOS — LUXURY SHOP
+       ========================================================= */
+    .accessories-page {
+        padding: 60px 5vw 100px;
+        background-color: #fafafa;
+        min-height: 100vh;
+    }
+
+    .accessories-page-header {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .accessories-page-header h1 {
+        font-family: 'Questrial', sans-serif;
+        font-size: 36px;
+        font-weight: 300;
+        letter-spacing: 2px;
+        color: #111;
+        margin-bottom: 12px;
+    }
+
+    .accessories-page-header p {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 13px;
+        color: #888;
+        letter-spacing: 1px;
+    }
+
+    /* Separador de categoría */
+    .acc-page-category {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #aaa;
+        margin: 50px 0 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #e5e5e5;
+        max-width: 1200px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .acc-page-category:first-of-type { margin-top: 0; }
+
+    /* Grid de productos */
+    .acc-page-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 24px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .acc-page-card {
+        background: #fff;
+        border: 1px solid #eeeeee;
+        border-radius: 4px;
+        padding: 20px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+    }
+
+    .acc-page-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(0,0,0,0.07);
+        border-color: #111;
+    }
+
+    .acc-page-img {
+        width: 100%;
+        height: 180px;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        border-radius: 4px;
+        margin-bottom: 16px;
+        background-color: #f5f5f5;
+        pointer-events: none !important;
+    }
+
+    .acc-page-title {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: #111;
+        margin: 0 0 6px;
+    }
+
+    .acc-page-price {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        color: #666;
+        margin: 0 0 16px;
+    }
+
+    .acc-page-add-btn {
+        width: 100%;
+        padding: 12px;
+        background: #111;
+        color: #fff;
+        border: none;
+        border-radius: 4px;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        cursor: pointer;
+        pointer-events: auto !important;
+        transition: background 0.3s;
+    }
+
+    .acc-page-add-btn:hover  { background: #cc0000; }
+    .acc-page-add-btn.added  { background: #28a745; }
+
+    @media (max-width: 640px) {
+        .acc-page-grid {
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 16px;
+        }
+        .acc-page-img { height: 130px; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="accessories-page fade-section">
+
+    <div class="accessories-page-header">
+        <h1>{{ _('Weights & Accessories') }}</h1>
+        <p>{{ _('Complete your ROAKFIT gym with the perfect equipment.') }}</p>
+    </div>
+
+    <!-- MANCUERNAS -->
+    <p class="acc-page-category">{{ _('Hex Dumbbells') }}</p>
+    <div class="acc-page-grid">
+        {% set dumbbell_weights = [5, 10, 15, 20, 25, 30] %}
+        {% for w in dumbbell_weights %}
+        <div class="acc-page-card">
+            <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=500&q=80"
+                 alt="Hex Dumbbell {{ w }}kg" class="acc-page-img" loading="lazy">
+            <h3 class="acc-page-title">Hex Dumbbell {{ w }} kg</h3>
+            <p class="acc-page-price">€2.99</p>
+            <button class="acc-page-add-btn"
+                    data-product="Hex Dumbbell {{ w }}kg"
+                    data-price="2.99"
+                    type="button">{{ _('Add to quote') }}</button>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- BARRAS -->
+    <p class="acc-page-category">{{ _('Bars') }}</p>
+    <div class="acc-page-grid">
+        <div class="acc-page-card">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=80"
+                 alt="Olympic Bar" class="acc-page-img" loading="lazy">
+            <h3 class="acc-page-title">{{ _('Olympic Bar') }}</h3>
+            <p class="acc-page-price">€10.00</p>
+            <button class="acc-page-add-btn"
+                    data-product="Olympic Bar"
+                    data-price="10.00"
+                    type="button">{{ _('Add to quote') }}</button>
+        </div>
+        <div class="acc-page-card">
+            <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=80"
+                 alt="EZ Curl Bar" class="acc-page-img" loading="lazy">
+            <h3 class="acc-page-title">{{ _('EZ Curl Bar') }}</h3>
+            <p class="acc-page-price">€10.00</p>
+            <button class="acc-page-add-btn"
+                    data-product="EZ Curl Bar"
+                    data-price="10.00"
+                    type="button">{{ _('Add to quote') }}</button>
+        </div>
+    </div>
+
+    <!-- DISCOS -->
+    <p class="acc-page-category">{{ _('Weight Plates') }}</p>
+    <div class="acc-page-grid">
+        <div class="acc-page-card">
+            <img src="https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=500&q=80"
+                 alt="Bumper Plates Set" class="acc-page-img" loading="lazy">
+            <h3 class="acc-page-title">{{ _('Bumper Plates (Set)') }}</h3>
+            <p class="acc-page-price">€10.00</p>
+            <button class="acc-page-add-btn"
+                    data-product="Bumper Plates Set"
+                    data-price="10.00"
+                    type="button">{{ _('Add to quote') }}</button>
+        </div>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.querySelectorAll('.acc-page-add-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var name  = btn.getAttribute('data-product');
+            var price = btn.getAttribute('data-price');
+
+            // Feedback visual inmediato
+            btn.classList.add('added');
+            var original = btn.textContent;
+            btn.textContent = '✓';
+            setTimeout(function () {
+                btn.classList.remove('added');
+                btn.textContent = original;
+            }, 1400);
+
+            // Notificación visual no bloqueante
+            var note = document.createElement('div');
+            note.textContent = name + ' — added to quote';
+            note.style.cssText = [
+                'position:fixed', 'bottom:24px', 'right:24px', 'z-index:99999',
+                'background:#111', 'color:#fff', 'padding:12px 20px',
+                'border-radius:4px', 'font-family:Montserrat,sans-serif',
+                'font-size:12px', 'letter-spacing:1px',
+                'box-shadow:0 4px 16px rgba(0,0,0,0.2)',
+                'opacity:0', 'transition:opacity 0.3s'
+            ].join(';');
+            document.body.appendChild(note);
+            requestAnimationFrame(function () { note.style.opacity = '1'; });
+            setTimeout(function () {
+                note.style.opacity = '0';
+                setTimeout(function () { note.remove(); }, 350);
+            }, 2200);
+        });
+    });
+</script>
+{% endblock %}

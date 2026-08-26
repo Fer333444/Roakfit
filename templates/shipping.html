@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ _('Envios e Devoluções') }} | ROAKFIT{% endblock %}
+
+{% block extra_css %}
+<style>
+    .legal-page {
+        background: linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+        min-height: 100vh;
+        padding: 80px 5vw 100px;
+        color: #cccccc;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .legal-container {
+        max-width: 860px;
+        margin: 0 auto;
+    }
+
+    .legal-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #cc0000;
+        margin-bottom: 16px;
+    }
+
+    .legal-page h1 {
+        font-family: 'Questrial', sans-serif;
+        font-size: 42px;
+        font-weight: 400;
+        color: #ffffff;
+        letter-spacing: 1px;
+        margin: 0 0 12px;
+    }
+
+    .legal-updated {
+        font-size: 12px;
+        color: #777;
+        margin-bottom: 40px;
+        letter-spacing: 0.5px;
+    }
+
+    .legal-entity-box {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-left: 3px solid #cc0000;
+        padding: 22px 26px;
+        margin-bottom: 50px;
+        border-radius: 4px;
+        font-size: 14px;
+        line-height: 1.7;
+        color: #ffffff;
+        opacity: 0.95;
+    }
+
+    .legal-entity-box strong {
+        font-weight: 700;
+    }
+
+    .legal-highlight {
+        background: rgba(204, 0, 0, 0.08);
+        border: 1px solid rgba(204, 0, 0, 0.25);
+        border-radius: 4px;
+        padding: 20px 24px;
+        margin: 0 0 36px;
+    }
+
+    .legal-highlight h3 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #ffffff;
+        margin: 0 0 12px;
+    }
+
+    .legal-highlight p {
+        margin: 0 0 8px;
+        color: #dddddd;
+    }
+
+    .legal-highlight p:last-child {
+        margin-bottom: 0;
+    }
+
+    .legal-page h2 {
+        font-family: 'Montserrat', sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #ffffff;
+        margin: 42px 0 16px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .legal-page p {
+        font-size: 14px;
+        line-height: 1.85;
+        color: #aaaaaa;
+        margin: 0 0 16px;
+    }
+
+    .legal-page ul {
+        margin: 0 0 20px;
+        padding-left: 22px;
+    }
+
+    .legal-page li {
+        font-size: 14px;
+        line-height: 1.8;
+        color: #aaaaaa;
+        margin-bottom: 8px;
+    }
+
+    .legal-page a {
+        color: #ffffff;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+    }
+
+    .legal-page a:hover {
+        color: #cc0000;
+    }
+
+    @media (max-width: 768px) {
+        .legal-page { padding: 50px 5vw 80px; }
+        .legal-page h1 { font-size: 28px; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="legal-page fade-section">
+    <div class="legal-container">
+        <div class="legal-label">{{ _('Support') }}</div>
+        <h1>{{ _('Envios e Devoluções') }}</h1>
+        <p class="legal-updated">{{ _('Last updated:') }} August 2026</p>
+
+        <div class="legal-entity-box">
+            <strong>ROAKFIT</strong> é uma marca operada por <strong>VONTADE FAVORITA - LDA</strong> | NIPC: 519346327 | Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal.<br>
+            Contacto: <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a>
+        </div>
+
+        <div class="legal-highlight">
+            <h3>{{ _('Prazos e direitos essenciais') }}</h3>
+            <p><strong>{{ _('Prazo estimado de entrega:') }}</strong> 3 a 7 dias úteis (3–7 business days).</p>
+            <p><strong>{{ _('Direito de desistimento / devolução:') }}</strong> 14 dias naturais, conforme a Diretiva 2011/83/UE relativa aos direitos dos consumidores e a legislação aplicável em Portugal e na União Europeia.</p>
+        </div>
+
+        <h2>1. {{ _('Envios / Shipping') }}</h2>
+        <p>{{ _('Os prazos estimados de entrega para encomendas standard são de 3 a 7 dias úteis após confirmação do pagamento e disponibilização do produto para expedição. Os prazos podem variar em função do destino, personalizações, fabrico sob medida, formalidades aduaneiras e disponibilidade logística.') }}</p>
+        <ul>
+            <li>{{ _('Entregas em Portugal continental e UE: tipicamente 3 a 7 dias úteis após expedição.') }}</li>
+            <li>{{ _('Envios internacionais: sujeitos a prazos adicionais de transporte e eventual desembaraço aduaneiro.') }}</li>
+            <li>{{ _('Taxas, direitos aduaneiros e impostos locais de importação podem ser da responsabilidade do cliente, salvo indicação em contrário na cotação.') }}</li>
+            <li>{{ _('Instalação profissional, quando incluída, será especificada na cotação escrita.') }}</li>
+        </ul>
+
+        <h2>2. {{ _('Devoluções e direito de desistimento (14 dias)') }}</h2>
+        <p>{{ _('Se for consumidor na União Europeia / Espaço Económico Europeu e adquirir online, tem em regra o direito de desistir do contrato no prazo de 14 dias naturais a contar da receção dos bens, sem necessidade de indicar motivo, nos termos da Diretiva 2011/83/UE e da legislação nacional aplicável.') }}</p>
+        <ul>
+            <li>{{ _('Para exercer o direito de desistimento, contacte-nos de forma inequívoca para') }} <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a> {{ _('dentro do prazo de 14 dias.') }}</li>
+            <li>{{ _('Deve devolver os bens sem demora injustificada e, em qualquer caso, no prazo de 14 dias após a comunicação da desistência, salvo se acordarmos a recolha.') }}</li>
+            <li>{{ _('Os bens devem ser devolvidos sem uso indevido, completos e em embalagem adequada. Poderá ser responsável pela diminuição do valor resultante de manipulação para além da necessária para verificar a natureza e funcionamento do produto.') }}</li>
+            <li>{{ _('O reembolso será efetuado pelo mesmo meio de pagamento no prazo legal após receção da devolução ou prova de envio, conforme aplicável.') }}</li>
+            <li>{{ _('Exceções: produtos claramente personalizados / feitos sob medida segundo as suas especificações, e outras exceções previstas na lei do consumidor, poderão não beneficiar do direito de desistimento. Tal será indicado na cotação quando relevante.') }}</li>
+        </ul>
+
+        <h2>3. {{ _('Garantia e produtos defeituosos') }}</h2>
+        <p>{{ _('Nos termos da legislação europeia e portuguesa de consumo, beneficia de garantia legal de conformidade. Produtos defeituosos serão reparados, substituídos ou reembolsados de acordo com os seus direitos legais. Para suporte de garantia, contacte') }} <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a>.</p>
+
+        <h2>4. {{ _('Contacto') }}</h2>
+        <ul>
+            <li><strong>VONTADE FAVORITA - LDA</strong></li>
+            <li>NIPC: 519346327</li>
+            <li>Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal</li>
+            <li>{{ _('E-mail:') }} <a href="mailto:legal.vontadefavorita@gmail.com">legal.vontadefavorita@gmail.com</a></li>
+        </ul>
+        <p><strong>ROAKFIT</strong> é uma marca operada por <strong>VONTADE FAVORITA - LDA</strong> | NIPC: 519346327 | Rua do Penedo, 209, 4405-589 Valadares, Vila Nova de Gaia, Portugal</p>
+    </div>
+</section>
+{% endblock %}

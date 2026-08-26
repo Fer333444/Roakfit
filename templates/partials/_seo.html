@@ -1,0 +1,24 @@
+{% set _title = seo_title | default('Floufitness - Where design meets wellness') %}
+{% set _description = seo_description | default('Premium fitness furniture designed and crafted in England.') %}
+{% set _image = seo_image | default(none) %}
+{% set _url = seo_url | default(request.url) %}
+
+<meta name="description" content="{{ _description }}">
+<link rel="canonical" href="{{ _url }}">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ROAKFIT">
+<meta property="og:title" content="{{ _title }}">
+<meta property="og:description" content="{{ _description }}">
+<meta property="og:url" content="{{ _url }}">
+{% if _image %}
+<meta property="og:image" content="{{ _image }}">
+<meta property="og:image:alt" content="{{ _title }}">
+{% endif %}
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ _title }}">
+<meta name="twitter:description" content="{{ _description }}">
+{% if _image %}
+<meta name="twitter:image" content="{{ _image }}">
+{% endif %}
