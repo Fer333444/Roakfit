@@ -349,7 +349,7 @@ def home():
 
 @app.route('/product')
 def product():
-    precio_crudo = 17500
+    precio_crudo = 9900
     seo = default_seo()
     seo.update({
         'seo_title': gettext('Gym Closet - ROAKFIT'),
